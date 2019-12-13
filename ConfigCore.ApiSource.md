@@ -7,14 +7,15 @@ Adds the API Source to the configuration builder source chain prior to configura
 ``` 
 AddApiSource(string configUrlVar,  bool optional = false)
 ```
-a.	Required Parameter configUrlVar is the name of the Environment Variable containing the URL of the configuration API.
-b.	Non-required parameter optional indicates if this configuration source is optional, default is false.
-c.	This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 
-d.	Because this method relies on a single input, only default settings are supported. Default AppId is the Assembly Name, Default Authentication type is Client Certificate.
-e.	See sample project ApiConfigClient_ProgramDefault for usage example.
+* Required Parameter configUrlVar is the name of the Environment Variable containing the URL of the configuration API.
+* Non-required parameter optional indicates if this configuration source is optional, default is false.
+* This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 
+* Because this method relies on a single input, only default settings are supported. Default AppId is the Assembly Name, Default Authentication type is Client Certificate.
+* See sample project ApiConfigClient_ProgramDefault for usage example.
 
-  
- ### AddApiSource(string, string, bool)  
+```  
+AddApiSource(string, string, bool)  
+```
  One additional parameter for the application name to retreive settings for.
  Used to supply a non-default application Id as a search parameter to the API.
  Used when the Application Id is not equal to the Assembly Name.

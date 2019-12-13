@@ -7,6 +7,7 @@ Adds the API Source to the configuration builder source chain prior to configura
 ``` 
 AddApiSource(string configUrlVar,  bool optional = false)
 ```
+Overload for single Environment Variable name parameter - 
 * Required Parameter configUrlVar is the name of the Environment Variable containing the URL of the configuration API.
 * Non-required parameter optional indicates if this configuration source is optional, default is false.
 * This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 
@@ -16,10 +17,11 @@ AddApiSource(string configUrlVar,  bool optional = false)
 ```  
 AddApiSource(string, string, bool)  
 ```
- One additional parameter for the application name to retreive settings for.
- Used to supply a non-default application Id as a search parameter to the API.
- Used when the Application Id is not equal to the Assembly Name.
- Client Certificate authentication will be used by default.
+Overload for Evironment Variable name parameter and application Id parameter
+* One additional parameter for the application name to retreive settings for.
+* Used to supply a non-default application Id as a search parameter to the API.
+* Used when the Application Id is not equal to the Assembly Name.
+* Client Certificate authentication will be used by default.
  
 
 ### AddApiSource(IConfiguration,bool)

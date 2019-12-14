@@ -10,7 +10,7 @@ Overload for single Environment Variable name parameter -
 AddApiSource(string configUrlVar,  bool optional = false)
 ```
 
- #### Overload Parameters
+ #### Parameters
 | Parameter   | Type | Description | Default Value | Required |
 | ----------- | ---- | ----------- | ------------- | -------- |
 | configUrlVar | string | Name of Environment Variable | NA | true|

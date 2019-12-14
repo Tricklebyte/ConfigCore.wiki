@@ -5,10 +5,11 @@ Implements Microsoft.Extensions.Configuration.IConfigurationSource
 Adds the API Source to the configuration builder source chain prior to configuration build.
  
  ### AddApiSource 
+Overload for single Environment Variable name parameter - 
 ``` 
 AddApiSource(string configUrlVar,  bool optional = false)
 ```
-Overload for single Environment Variable name parameter - 
+
  #### Overload Parameters
 | Parameter   | Type | Description | Default Value | Required |
 | ----------- | ---- | ----------- | ------------- | -------- |

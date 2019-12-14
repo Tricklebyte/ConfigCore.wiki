@@ -9,11 +9,11 @@ Adds the API Source to the configuration builder source chain prior to configura
 AddApiSource(string configUrlVar,  bool optional = false)
 ```
 Overload for single Environment Variable name parameter - 
- #### Parameters
+ #### Overload Parameters
 | Parameter   | Type | Description | Default Value | Required |
 | ----------- | ---- | ----------- | ------------- | -------- |
-| configUrlVar | Name of Environment Variable | NA | true|
-| optional | throw error | false | false |
+| configUrlVar | string | Name of Environment Variable | NA | true|
+| optional | bool | throw error | false | false |
 * Required Parameter configUrlVar is the name of the Environment Variable containing the URL of the configuration API.
 * Non-required parameter optional indicates if this configuration source is optional, default is false.
 * This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 

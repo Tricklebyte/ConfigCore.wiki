@@ -15,7 +15,7 @@ AddApiSource(IConfiguration config,bool optional = false)
 
 * Required Parameter IConfiguration. This Configuration object must contain section ConfigOptions:ApiSource. Use this method to override all default settings without the use of any Environment Variables. Specify a non-default applicationId and select non-default authentication methods and settings for APIKey Authorization or Windows Integrated Authentication. 
 * This method requires that an initial Configuration object be built prior to calling the AddApiSource extension method.
-* When loading configuration in Program.cs use an initial configuration builder prior to calling AddApiSource. See sample project ApiConfigClient_ProgramCustom for usage example.
+* When loading configuration in Program.cs use an initial configuration builder prior to calling AddApiSource. See sample project [ApiConfigClient_ProgramCustom](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigClient_ApiCustom) for usage example.
 * When building configuration in Startup.cs, use the default system configuration passed into the Startup class via Dependency Injection and build the final configuration in Startup.ConfigureServices. See sample project ApiConfigClient_Startup for usage example
 
 #### Configuration Section ConfigOptions:ApiSource

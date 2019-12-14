@@ -33,13 +33,10 @@ AddApiSource(IConfiguration config,bool optional = false)
 ```
 ### Api Source Options 
 
-#### ConfigApiUrl 
-##### Description
-      The URL of the configuration API.  
-##### Valid Values
-The URL must consist of the Base Address and method route path without parameters.(http://localhost:5000/ConfigSettings/)
-##### Default Value
-NA
+#### **Setting - ConfigApiUrl** 
+* **Description** - The URL of the configuration API.  
+* **Valid Values** - The URL must consist of the Base Address and method route path without parameters.(http://localhost:5000/ConfigSettings/)
+* **Default Value** - NA
 
 
 | ConfigApiUrlKey | Name of configuration setting key where the URL of the Configuration API is located. Override this setting if your URL value is already present in a different, non-default setting key.| ConfigOptions:ApiSource:ConfigApiUrl |

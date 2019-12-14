@@ -7,13 +7,13 @@ The ConfigCore.ApiSource also initializes the ConfigCore.ApiProvider which does 
 
  # AddApiSource Overloads
 ## Overload with parameter for IConfiguration object
-This method accepts an IConfiguration Object that must contain configuration Section ConfigOptions:ApiSource. Use this overload when you need to override any of the default settings used by the ApiProvider for API communication, authentication, and result filtering. See default option values in table below
+This method accepts an IConfiguration Object. Use this overload when you need to override default settings used by the ApiProvider for API communication, authentication, and result filtering. 
 
 ```c#
 AddApiSource(IConfiguration config,bool optional = false)
 ```
 
-* Required Parameter IConfiguration. This Configuration object must contain section ConfigOptions:ApiSource. Use this method to override all default settings without the use of any Environment Variables. Specify a non-default applicationId and select non-default authentication methods and settings for APIKey Authorization or Windows Integrated Authentication. 
+* Required Parameter IConfiguration. This Configuration object must contain section ConfigOptions:ApiSource. 
 * This method requires that an initial Configuration object be built prior to calling the AddApiSource extension method.
 * When using Program.cs for configuration, use an initial configuration builder prior to calling AddApiSource. See sample project [ApiConfigClient_ProgramCustom](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigClient_ApiCustom) for usage example.
 * When building configuration in Startup.cs, use the default system configuration passed into the Startup class via Dependency Injection and build the final configuration in Startup.ConfigureServices. See sample project [ApiConfigClient_Startup](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigClient_ApiStartup) for usage example
@@ -35,10 +35,11 @@ AddApiSource(IConfiguration config,bool optional = false)
 | **Name** | **Description** | **Valid Values** | **Default Value** |
 |   ------ | --------------------------- | --------------- | ---------------- |
 | ConfigApiUrl | The URL of the configuration API | Base Address and method route path without parameters | NA |
-| ConfigApiUrlKey | Name of configuration setting key where the URL of the Configuration API is located. Override this setting if your URL value is already present in a different, non-default setting key.| ConfigOptions:ApiSource:ConfigApiUrl |
-| AuthType | Selected Authentication type for the HTTP client | Certificate, Windows, ApiKey | Certificate |
-| AuthValue| String value of Api Key or Certificate Thumbprint | String | NA |
- ## Overload for single Environment Variable name parameter - 
+| ConfigApiUrlKey | Name of configuration setting key where the URL of the Configuration API is located. Override this setting if your URL value is already present in a different, non-default setting key.| The name of any setting found in the IConfiguration object parameter | ConfigOptions:ApiSource:ConfigApiUrl |
+| AuthType | Selected Authentication type for the HTTP client | Certificate, ApiKey, Windows, None | Certificate |
+| AuthValue| Value of the Certificate Thumbprint or API Key | String | NA |
+ 
+## Overload for single Environment Variable name parameter - 
 * This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 
 * Because this method relies on a single input, only default settings are supported. Default AppId is the Assembly Name, Default Authentication type is Client Certificate.
 * See sample project ApiConfigClient_ProgramDefault for usage example.
@@ -59,7 +60,7 @@ AddApiSource(string configUrlVar,  bool optional = false)
 ```c#  
 AddApiSource(string, string, bool)  
 ```
-### Overload for Evironment Variable name parameter and application Id parameter
+### Overload using Environment Variables name parameter and application Id parameter
 * One additional parameter for the application name to retreive settings for.
 * Used to supply a non-default application Id as a search parameter to the API.
 * Used when the Application Id is not equal to the Assembly Name.

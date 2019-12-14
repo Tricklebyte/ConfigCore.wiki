@@ -32,7 +32,7 @@ AddApiSource(IConfiguration config,bool optional = false)
 }
 ```
 ### Api Source Options 
-| **Name | Description | Valid Values | Default Value** |
+| **Name** | **Description** | **Valid Values** | **Default Value** |
 |   ---- | ----------- | ------------ | ------------- |
 
 #### **Setting - ConfigApiUrl** 

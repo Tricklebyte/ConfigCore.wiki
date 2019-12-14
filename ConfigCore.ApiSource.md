@@ -13,9 +13,9 @@ AddApiSource(string configUrlVar,  bool optional = false)
  #### Parameters
 | Parameter   | Type | Description | Default Value | Required |
 | ----------- | ---- | ----------- | ------------- | -------- |
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. •	The Configuration API URL value configured in the client must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings)  | NA | true|
+| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. The Configuration API URL value configured in the client must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings)  | NA | true|
 | optional | bool | throw error | false | false |
-* Required Parameter configUrlVar is the name of the Environment Variable .
+
 * Non-required parameter optional indicates if this configuration source is optional, default is false.
 * This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 
 * Because this method relies on a single input, only default settings are supported. Default AppId is the Assembly Name, Default Authentication type is Client Certificate.

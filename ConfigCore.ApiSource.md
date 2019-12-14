@@ -10,9 +10,9 @@ AddApiSource(string configUrlVar,  bool optional = false)
 ```
 Overload for single Environment Variable name parameter - 
  #### Parameters
-| Parameter | Description | Default Value |
-| ----------- | ------------- |
-| configUrlVar | Name of Environment Variable |
+| Parameter   | Description   | Default Value |
+| ----------- | ------------- |---------------|
+| configUrlVar | Name of Environment Variable | NA |
 | optional | throw error | false |
 * Required Parameter configUrlVar is the name of the Environment Variable containing the URL of the configuration API.
 * Non-required parameter optional indicates if this configuration source is optional, default is false.

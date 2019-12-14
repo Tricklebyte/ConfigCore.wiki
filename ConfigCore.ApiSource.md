@@ -33,8 +33,8 @@ AddApiSource(IConfiguration config,bool optional = false)
 ```
 ### Api Source Options 
 | **Name** | **Description** | **Valid Values** | **Default Value** |
-|   ---- | ----------- | ------------ | ------------- |
-| ConfigApiUrl | The URL of the configuration API | Base Address and method route path without parameters(http://localhost:5000/ConfigSettings/) | NA |
+|   ------ | --------------------------- | --------------- | ---------------- |
+| ConfigApiUrl | The URL of the configuration API | Base Address and method route path without parameters | NA |
 | ConfigApiUrlKey | Name of configuration setting key where the URL of the Configuration API is located. Override this setting if your URL value is already present in a different, non-default setting key.| ConfigOptions:ApiSource:ConfigApiUrl |
 | AuthType | Selected Authentication type for the HTTP client | Certificate, Windows, ApiKey | Certificate |
 | AuthValue| String value of Api Key or Certificate Thumbprint | String | NA |

@@ -50,7 +50,7 @@ AddApiSource(string configUrlVar,  bool optional = false)
  #### Parameters
 | Parameter   | Type | Description | Default Value | Required |
 | ----------- | ---- | ----------- | ------------- | -------- |
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. |The Configuration API URL value must include the full base address and method route without parameters. (http://<i></i>http://localhost:5000/ConfigSettings/)  | true|
+| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. |The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | true|
 | optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API or generates any other errors.  | false | false |
 
 

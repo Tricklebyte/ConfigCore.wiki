@@ -71,10 +71,12 @@ AddApiSource(string configUrlVar, string authType = null,string authSecretVar = 
 * **authSecretVar** parameter "CONFIGAPI-AUTHSECRET" specifies the name of the Client Environment Variable where the thumbprint of the Client Certificate is stored. This parameter is required in this example because authType is set to "Certificate". A certificate must be found in the Client's Personal Certificate store that matches this thumbprint.
 * **appId** parameter "97104" is set to a custom value that the API will use to select and return configuration settings for this client only. 
 
-* See sample project ApiConfigClient_ProgramDefault for complete usage example.
 ## AddApiSource(Iconfiguration,[bool])
-Overload with parameter for IConfiguration object
-This method accepts an IConfiguration Object. Use this overload when you need to override default settings used by the ApiProvider for API communication, authentication, and result filtering. 
+Overload with parameter for IConfiguration object.
+This method accepts an IConfiguration Object which must be built prior to calling AddApiSource.
+Use this method to obtain values for the URL and Authentication Secret using other configuration sources.
+Configuration Section **ConfigOptions:ApiSource** provides the values required to connect, authenticate, and retrieve settings from the Configuration API.
+
 
 ```c#
 AddApiSource(IConfiguration config,bool optional = false)

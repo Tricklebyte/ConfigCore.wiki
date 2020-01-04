@@ -5,17 +5,14 @@ Implements Microsoft.Extensions.Configuration.IConfigurationSource
 Adds the ConfigCore.APISource to the configuration builder source chain prior to configuration build.
 The ConfigCore.ApiSource also initializes the ConfigCore.ApiProvider which does the actual work of calling the API and adding the configuration settings during the build process.
 
- # AddApiSource Overloads
+ ## AddApiSource 
+ Basic method with option parameters. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of at least one Environment Variable on the Client to provide the URL of the Configuration API. 
 
-## Overload with Option Parameters- 
 ```C#
 AddApiSource(string configUrlVar, string authType = null,string authSecretVar = null, string appId=null, bool optional = false)
 ```
-* This method is the simplest and easiest to use because It may be called independently from Program.cs, prior to any other configuration being built. 
-* When using Windows Authentication, it only requires a single parameter for the Environment variable name containing the URL of the Configuration API.
 
-
- #### Parameters
+ ### Parameters
 | **Parameter**   | **Type** | **Description** | **Valid Values** | **Default Value** | **Required** |
 | ----------- | ---- | ----------- | ------------- | -------- | ---------- | 
 | configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
@@ -26,8 +23,9 @@ AddApiSource(string configUrlVar, string authType = null,string authSecretVar = 
 
 
 ### Option Parameter Examples
-#### 1. Windows Authentication with default application Id
-Example requires the presence of client Environment Variable "CONFIGAPI-URL"
+#### 1. Windows Authentication Example (Default Application Id)
+This example requires the presence of Client Environment Variable "CONFIGAPI-URL".
+
 ```C#
  public static IHostBuilder CreateHostBuilder(string[] args) =>
             Host.CreateDefaultBuilder(args).ConfigureAppConfiguration(config =>
@@ -40,15 +38,15 @@ Example requires the presence of client Environment Variable "CONFIGAPI-URL"
                 });
            ... 
 ```
-* **ConfigUrlVar** parameter specifies the name of the Client Environment Variable where the URL is stored. 
-* **AuthType** parameter is not present so Windows Authentication is used by default
-* **AuthSecretVar** parameter is not required because the Authentication type is not Certificate or APIKey
+* **ConfigUrlVar** parameter specifies the name of the Client Environment Variable where the URL is stored for the API. 
+* **AuthType** parameter is not present so Windows Authentication is used by default.
+* **AuthSecretVar** parameter is not required because the Authentication type is not Certificate or APIKey.
 * **AppId** parameter is not present so the assembly name of the client will be used by default. 
 * **Optional** parameter is not present, so this configuration source is required. 
-
 * See sample project ApiConfigClient_ProgramDefault for complete usage example.
 
-#### 2. Certificate Authentication with custom application Id
+
+#### 2. Certificate Authentication Example (Custom Application Id)
 Example requires the presence of client Environment Variables "CONFIGAPI-URL" and "CONFIGAPI-AUTHSECRET" 
 ```C#
  public static IHostBuilder CreateHostBuilder(string[] args) =>
@@ -62,9 +60,9 @@ Example requires the presence of client Environment Variables "CONFIGAPI-URL" an
                 });
            ...
 ```
-* **ConfigUrlVar** parameter "CONFIGAPI-URL" specifies the name of the Client Environment Variable where the URL is stored. The Environment Variable value must be the full URL path to the API method action without parameter values. 
+* **ConfigUrlVar** parameter "CONFIGAPI-URL" specifies the name of the Client Environment Variable where the URL is stored. The Environment Variable value must be the full URL path to the API method action without parameter values.
 * **authType** parameter "Certificate" specifies Client Certificate Authentication
-* **authSecretVar** parameter "CONFIGAPI-AUTHSECRET" specifies the name of the Client Environment Variable where the thumbprint of the Client Certificate is stored. This parameter is required in this example because authType is set to "Certificate".
+* **authSecretVar** parameter "CONFIGAPI-AUTHSECRET" specifies the name of the Client Environment Variable where the thumbprint of the Client Certificate is stored. This parameter is required in this example because authType is set to "Certificate". A certificate must be found in the Client's Personal Certificate store that matches this thumbprint.
 * **appId** parameter "97104" is set to a custom value that the API will use to select and return configuration settings for this client only. 
 
 * See sample project ApiConfigClient_ProgramDefault for complete usage example.
@@ -102,12 +100,4 @@ AddApiSource(IConfiguration config,bool optional = false)
 | AuthValue| Value of the Certificate Thumbprint or API Key | String | NA |
  
 
-```c#  
-AddApiSource(string, string, bool)  
-```
-### Overload using Environment Variables name parameter and application Id parameter
-* One additional parameter for the application name to retreive settings for.
-* Used to supply a non-default application Id as a search parameter to the API.
-* Used when the Application Id is not equal to the Assembly Name.
-* Client Certificate authentication will be used by default.
- 
+

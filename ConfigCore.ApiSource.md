@@ -5,8 +5,8 @@ Implements Microsoft.Extensions.Configuration.IConfigurationSource
 Adds the ConfigCore.APISource to the configuration builder source chain prior to configuration build.
 The ConfigCore.ApiSource also initializes the ConfigCore.ApiProvider which does the actual work of calling the API and adding the configuration settings during the build process.
 
- ## AddApiSource (string, [string], [string], [string], [bool])
- Basic method with option parameters. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of at least one Environment Variable on the Client to provide the URL of the Configuration API. 
+ ## AddApiSource (string, [bool])
+ Basic method for Windows Authentication with Default AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
 ```C#
 AddApiSource(string configUrlVar, string authType = null,string authSecretVar = null, string appId=null, bool optional = false)

@@ -39,12 +39,12 @@ AddApiSource(IConfiguration config,bool optional = false)
 | AuthType | Selected Authentication type for the HTTP client | Certificate, ApiKey, Windows, None | Certificate |
 | AuthValue| Value of the Certificate Thumbprint or API Key | String | NA |
  
-## Overload for single Environment Variable name parameter - 
+## Overload for option paramaters- 
 * This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 
 * Because this method relies on a single input, only default settings are supported. Default AppId is the Assembly Name, Default Authentication type is Client Certificate.
 * See sample project ApiConfigClient_ProgramDefault for usage example.
 ```C#
-AddApiSource(string configUrlVar,  bool optional = false)
+AddApiSource(string configUrlVar,string authSecret = null,  string authType = null, string appId=null, bool optional = false)
 ```
 
  #### Parameters

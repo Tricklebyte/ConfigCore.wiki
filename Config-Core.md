@@ -1,5 +1,5 @@
 ## [ConfigCore.ApiSource](https://github.com/Tricklebyte/ConfigCore/wiki/ConfigCore.ApiSource) - API Configuration Source/Provider
-Custom IConfigurationProvider which uses an HTTP client to retrieve configuration data from a REST API.
+Custom IConfigurationProvider uses an HTTP client to retrieve configuration data from a REST API.
 Extension methods on IConfigurationBuilder are used to add the API Configuration Source to the IConfigurationBuilder prior to calling Build. 
 When the configuration is built, the API Provider will use an HTTP Client to retrieve key/value settings pairs from the API and add them to the configuration like any other configuration provider.
 

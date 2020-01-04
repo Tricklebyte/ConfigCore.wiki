@@ -6,6 +6,41 @@ Adds the ConfigCore.APISource to the configuration builder source chain prior to
 The ConfigCore.ApiSource also initializes the ConfigCore.ApiProvider which does the actual work of calling the API and adding the configuration settings during the build process.
 
  # AddApiSource Overloads
+
+## Overload with Option Parameters- 
+```C#
+AddApiSource(string configUrlVar, string authType = null,string authSecretVar = null, string appId=null, bool optional = false)
+```
+* This method is the simplest and easiest to use because It may be called independently from Program.cs, prior to any other configuration being built. 
+* When using Windows Authentication, it only requires a single parameter for the Environment variable name containing the URL of the Configuration API.
+
+
+ #### Parameters
+| **Parameter**   | **Type** | **Description** | **Valid Values** | **Default Value** | **Required** |
+| ----------- | ---- | ----------- | ------------- | -------- | ---------- | 
+| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
+| authType | string | Client authentication method | Anon, ApiKey, Certificate, Windows | Windows | false |
+| optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | false | false |
+| authSecret | string | 
+
+## Example
+* Windows Authentication is used by default
+* Requires the presence of Environment Variable on the Client named CONFIGAPI-URL
+```C#
+ public static IHostBuilder CreateHostBuilder(string[] args) =>
+            Host.CreateDefaultBuilder(args).ConfigureAppConfiguration(config =>
+            {   
+                config.AddApiSource("CONFIGAPI-URL");
+            })
+                .ConfigureWebHostDefaults(webBuilder =>
+                {
+                    webBuilder.UseStartup<Startup>();
+                });
+           
+```
+* See sample project ApiConfigClient_ProgramDefault for complete usage example.
+
+
 ## Overload with parameter for IConfiguration object
 This method accepts an IConfiguration Object. Use this overload when you need to override default settings used by the ApiProvider for API communication, authentication, and result filtering. 
 
@@ -36,26 +71,9 @@ AddApiSource(IConfiguration config,bool optional = false)
 |   ------ | --------------------------- | --------------- | ---------------- |
 | ConfigApiUrl | The URL of the configuration API | Base Address and method route path without parameters | NA |
 | ConfigApiUrlKey | Name of configuration setting key where the URL of the Configuration API is located. Override this setting if your URL value is already present in a different, non-default setting key.| The name of any setting found in the IConfiguration object parameter | ConfigOptions:ApiSource:ConfigApiUrl |
-| AuthType | Selected Authentication type for the HTTP client | Certificate, ApiKey, Windows, None | Certificate |
+| AuthType | Selected Authentication type for the HTTP client | ApiKey, Certificate, Windows, Anon | Windows|
 | AuthValue| Value of the Certificate Thumbprint or API Key | String | NA |
  
-## Overload for option paramaters- 
-* This method is the simplest and easiest to use because it only requires a single parameter for the Environment variable name containing the URL of the Configuration API. It may be used prior to any other configuration being built. 
-* Because this method relies on a single input, only default settings are supported. Default AppId is the Assembly Name, Default Authentication type is Client Certificate.
-* See sample project ApiConfigClient_ProgramDefault for usage example.
-```C#
-AddApiSource(string configUrlVar,string authSecret = null,  string authType = null, string appId=null, bool optional = false)
-```
-
- #### Parameters
-| Parameter   | Type | Description | Default Value | Required |
-| ----------- | ---- | ----------- | ------------- | -------- |
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. |The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | true|
-| optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API or generates any other errors.  | false | false |
-
-
-
-
 
 ```c#  
 AddApiSource(string, string, bool)  

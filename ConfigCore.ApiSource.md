@@ -1,48 +1,23 @@
 ConfigCore.ApiSource
 Implements Microsoft.Extensions.Configuration.IConfigurationSource
 
-# IConfigurationBuilder.AddApiSource Extension Method
-Adds the ConfigCore.APISource to the configuration builder source chain prior to configuration build.
-The ConfigCore.ApiSource also initializes the ConfigCore.ApiProvider which does the actual work of calling the API and adding the configuration settings during the build process.
+# IConfigurationBuilder.AddApiSource Extension Methods
 
- ## AddApiSource (string, [bool]=false)
- Basic method for Anonymous and Windows Authentication using Default AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
+ ## AddApiSource (string, [bool])
+Basic method for Anonymous and Windows Authentication using Default AppId. 
+<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+<br/> Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
 ```C#
 AddApiSource(string configUrlVar, bool optional = false)
 ```
-
- #### Parameters
+### Parameters
 | **Parameter**   | **Type** | **Description** | **Valid Values** | **Default Value** | **Required** |
 | ----------- | ---- | -------------------- | ------------- | -------- | ---------- | 
 | configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
 | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
 
-
- ## AddApiSource (string, string, [bool])
- Override for Anonymous and Windows Authentication using Custom AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
-
-```C#
-AddApiSource(string configUrlVar, string appId=null, bool optional = false)
-```
-
- #### Parameters
-| **Parameter**   | **Type** | **Description** | **Valid Values** | **Default Value** | **Required** |
-| ----------- | ---- | -------------------- | ------------- | -------- | ---------- | 
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
-| AppId | string | Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId. | any string | Client assembly name | false |
-| Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
-
-### Override Method Examples
-#### EXAMPLE 1. 
-
-Windows / Anonymous Authentication  
-Default Application Id
-
-**Requirements:**
-* Environment Variable "CONFIGAPI-URL" must be found on Client.
-* The API must be configured for Windows Authentication or Anonymous access.
-* When using Windows Authentication, the client must be executing as a Windows profile that can authenticate with the API Host
+#### EXAMPLE - Windows / Anonymous Authentication with default application id
 
 ```C#
  public static IHostBuilder CreateHostBuilder(string[] args) =>
@@ -50,18 +25,34 @@ Default Application Id
             {   
                 config.AddApiSource("CONFIGAPI-URL");
             })
-               .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
-           ... 
+        ... 
 ```
-**Parameters:**
+
+**Example Requirements:**
+* Environment Variable "CONFIGAPI-URL" must be found on Client.
+* The API must be configured for Windows Authentication or Anonymous access.
+* When using Windows Authentication, the client must be executing as a Windows profile that can authenticate with the API host
+
+**Example Parameters:**
 * **ConfigUrlVar** parameter specifies the name of the Client Environment Variable where the URL is stored for the API. 
 * **AuthType** parameter is not present so Windows Authentication is used by default.
 * **AuthSecretVar** parameter is not required because the Authentication type is not Certificate or APIKey.
 * **AppId** parameter is not present so the assembly name of the client will be used by default. 
 * **Optional** parameter is not present, so this configuration source is required. 
+
+
+ ## AddApiSource (string, string, [bool])
+ Override for Anonymous and Windows Authentication using Custom AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
+
+```C#
+AddApiSource(string configUrlVar, string appId, bool optional = false)
+```
+
+| **Parameter**   | **Type** | **Description** | **Valid Values** | **Default Value** | **Required** |
+| ----------- | ---- | -------------------- | ------------- | -------- | ---------- | 
+| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
+| AppId | string | Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId. | any string | NA | true|
+| Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
 
 
 

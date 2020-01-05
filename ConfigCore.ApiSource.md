@@ -1,21 +1,20 @@
 # IConfigurationBuilder.AddApiSource Extension Methods
 
- ## AddApiSource (IConfigurationBuilder, string, [bool])
+ ## AddApiSource (IConfigurationBuilder, String)
 Adds the ApiClient configuration source to the builder
-<br/> Basic method for **Anonymous or Windows Authentication** using **Default AppId**. 
+<br/> Basic method for **Anonymous or Windows Authentication** using **Default AppId** and **Default Optional**. 
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 
 <br/> Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
 ```C#
-AddApiSource(string configUrlVar, bool optional = false)
+public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string urlKeyVar)
 ```
 ### Parameters
-| **Parameter**   | **Type** | **Description** | **Valid Values** | **Default Value** | **Required** |
+| **Parameter**   | **Type** | **Description** | **Valid Values**  
 | ----------- | ---- | -------------------- | ------------- | -------- | ---------- | 
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
-| Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
+| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/) 
 
-#### EXAMPLE 1 - Windows / Anonymous Authentication with default application id
+#### EXAMPLE 1 - Windows / Anonymous Authentication with default AppId and default Optional
 
 ```C#
  public static IHostBuilder CreateHostBuilder(string[] args) =>
@@ -39,9 +38,9 @@ AddApiSource(string configUrlVar, bool optional = false)
 * **Optional** parameter is not present, so this configuration source is required. 
 
 
- ## AddApiSource (string, string, [bool])
+ ## AddApiSource (IConfigurationBuilder, String, Boolean])
 Adds the ApiClient configuration source to the builder
-<br/> Override for **Anonymous or Windows Authentication** using **Custom AppId**. 
+<br/> Override for **Anonymous or Windows Authentication** using **Default AppId** when configuration source is **Optional**. 
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 
 <br/> Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
@@ -49,11 +48,11 @@ Adds the ApiClient configuration source to the builder
 AddApiSource(string configUrlVar, string appId, bool optional = false)
 ```
 
-| **Parameter**   | **Type** | **Description** | **Valid Values** | **Default Value** | **Required** |
-| ----------- | ---- | -------------------- | ------------- | -------- | ---------- | 
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
-| AppId | string | Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId. | any string | NA | true|
-| Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
+ | **Parameter**   | **Type** | **Description** | **Valid Values** | 
+ | ----------- | ---- | -------------------- | ------------- | 
+ | configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | 
+ | AppId | string | Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId. | any string | 
+ | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | 
 
 
 #### EXAMPLE 2 - Windows/Anonymous Authentication With Custom Application Id

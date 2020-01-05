@@ -14,10 +14,8 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 | **Parameter**   | **Type** | **Description** | **Valid Values**  
 | ----------- | ---- | -------------------- | ------------- | 
 | configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/) 
-<br/>
 
-
- ## AddApiSource (IConfigurationBuilder, String, Boolean)
+## AddApiSource (IConfigurationBuilder, String, Boolean)
 Adds the ApiClient configuration source to the builder 
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 
 <br/> **Authentication:** Windows, Anonymous 
@@ -33,27 +31,30 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
  | configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | 
  | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | 
 
-<br/>
- ## AddApiSource (IConfigurationBuilder, String, String)
+## AddApiSource (IConfigurationBuilder, String, String)
 Adds the ApiClient configuration source to the builder
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 
-<br/><br/> **Authentication:** Certificate, ApiKey 
-<br/> Uses default values for **appId** (*assembly name*) and **optional** (*false*)
+<br/><br/> **Authentication:** Anonymous, Windows
+<br/>**AppId parameter** 
+<br/> Uses default value for **optional** (*false*)
 
 ```C#
-public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string authType, string authSecretVar)
+public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string configUrlVar, string appId)
 ```
 
  #### Parameters
 | **Parameter**   | **Type** | **Description** | **Valid Values** | 
 | ----------- | ---- | -------------------- | ------------- | 
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
-| authType | string | Client authentication method | ApiKey, Certificate |
-| authSecretVar | string | Name of Environment Variable containing the authentication secret. This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication | When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store. | 
+| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | 
+| AppId | string | Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId. | any string | 
 
-<br/>
- ## AddApiSource (String, String, Boolean)
- Override for Certificate or ApiKey Authentication using custom application id. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
+## AddApiSource (String, String, Boolean)
+Adds the ApiClient configuration source to the builder
+<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+<br/> **Authentication:** Anonymous, Windows 
+<br/> **AppId parameter**
+<br/> **Optional parameter**
+<br/> Uses default value for **appId** (*assembly name*)
 
 ```C#
 public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string urlKeyVar, string appId, bool optional)
@@ -69,7 +70,7 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
 
 <br/>
- ## AddApiSource (String, String, String)
+## AddApiSource (String, String, String)
  Override for Certificate or ApiKey Authentication using Default AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
 ```C#

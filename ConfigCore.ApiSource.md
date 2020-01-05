@@ -1,8 +1,8 @@
 # IConfigurationBuilder.AddApiSource Extension Methods
 
-
- ## AddApiSource (string, [bool])
-Basic method for **Anonymous or Windows Authentication** using **Default AppId**. 
+ ## AddApiSource (IConfigurationBuilder, string, [bool])
+Adds the ApiClient configuration source to the builder
+<br/> Basic method for **Anonymous or Windows Authentication** using **Default AppId**. 
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 
 <br/> Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
@@ -40,7 +40,10 @@ AddApiSource(string configUrlVar, bool optional = false)
 
 
  ## AddApiSource (string, string, [bool])
- Override for **Anonymous or Windows Authentication** using **Custom AppId**. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
+Adds the ApiClient configuration source to the builder
+<br/> Override for **Anonymous or Windows Authentication** using **Custom AppId**. 
+<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+<br/> Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
 ```C#
 AddApiSource(string configUrlVar, string appId, bool optional = false)
@@ -53,9 +56,35 @@ AddApiSource(string configUrlVar, string appId, bool optional = false)
 | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
 
 
+#### EXAMPLE 2 - Windows/Anonymous Authentication With Custom Application Id
 
- ## AddApiSource (string, [bool])
- Basic method for Anonymous and Windows Authentication using Default AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
+```C#
+ public static IHostBuilder CreateHostBuilder(string[] args) =>
+            Host.CreateDefaultBuilder(args).ConfigureAppConfiguration(config =>
+            {   
+                config.AddApiSource("CONFIGAPI-URL","97104");
+            })
+               .ConfigureWebHostDefaults(webBuilder =>
+                {
+                    webBuilder.UseStartup<Startup>();
+                });
+           ...
+```
+
+**Example Requirements:**
+* Environment Variables "CONFIGAPI-URL" and "CONFIGAPI-AUTHSECRET must be present on Client.
+* API must be configured to require Certificate Authentication
+* Client Root Certificate must be trusted by Host.
+
+**Example Parameters:**
+* **ConfigUrlVar** parameter "CONFIGAPI-URL" specifies the name of the Client Environment Variable where the URL is stored. The Environment Variable value must be the full URL path to the API method action without parameter values.
+* **authType** parameter "Certificate" specifies Client Certificate Authentication
+* **authSecretVar** parameter "CONFIGAPI-AUTHSECRET" specifies the name of the Client Environment Variable where the thumbprint of the Client Certificate is stored. This parameter is required in this example because authType is set to "Certificate". A certificate must be found in the Client's Personal Certificate store that matches this thumbprint.
+* **appId** parameter "97104" is set to a custom value that the API will use to select and return configuration settings for this client only. 
+* **optional** parameter is not present, so it will default to false. 
+
+ ## AddApiSource (string, string, string [bool])
+ Override for Certificate or ApiKey Authentication using Default AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
 ```C#
 AddApiSource(string configUrlVar, string authType = null,string authSecretVar = null, string appId=null, bool optional = false)
@@ -70,29 +99,6 @@ AddApiSource(string configUrlVar, string authType = null,string authSecretVar = 
 | AppId | string | Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId. | any string | Client assembly name | false |
 | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
 
-
-#### EXAMPLE 2 - Windows/Anonymous Authentication With Custom Application Id
-**Requirements:**
-* Environment Variables "CONFIGAPI-URL" and "CONFIGAPI-AUTHSECRET must be present on Client.
-* API must be configured to require Certificate Authentication
-* Client Root Certificate must be trusted by Host.
-
-```C#
- public static IHostBuilder CreateHostBuilder(string[] args) =>
-            Host.CreateDefaultBuilder(args).ConfigureAppConfiguration(config =>
-            {   
-                config.AddApiSource("CONFIGAPI-URL", "Certificate", "CONFIGAPI-AUTHSECRET","97104");
-            })
-               .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
-           ...
-```
-* **ConfigUrlVar** parameter "CONFIGAPI-URL" specifies the name of the Client Environment Variable where the URL is stored. The Environment Variable value must be the full URL path to the API method action without parameter values.
-* **authType** parameter "Certificate" specifies Client Certificate Authentication
-* **authSecretVar** parameter "CONFIGAPI-AUTHSECRET" specifies the name of the Client Environment Variable where the thumbprint of the Client Certificate is stored. This parameter is required in this example because authType is set to "Certificate". A certificate must be found in the Client's Personal Certificate store that matches this thumbprint.
-* **appId** parameter "97104" is set to a custom value that the API will use to select and return configuration settings for this client only. 
 
 ## AddApiSource(Iconfiguration,[bool])
 Overload with parameter for IConfiguration object.

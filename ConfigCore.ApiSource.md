@@ -1,10 +1,8 @@
-ConfigCore.ApiSource
-Implements Microsoft.Extensions.Configuration.IConfigurationSource
-
 # IConfigurationBuilder.AddApiSource Extension Methods
 
+
  ## AddApiSource (string, [bool])
-Basic method for Anonymous and Windows Authentication using Default AppId. 
+Basic method for **Anonymous or Windows Authentication** using **Default AppId**. 
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 
 <br/> Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
@@ -17,7 +15,7 @@ AddApiSource(string configUrlVar, bool optional = false)
 | configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/)  | NA | true |
 | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
 
-#### EXAMPLE - Windows / Anonymous Authentication with default application id
+#### EXAMPLE 1 - Windows / Anonymous Authentication with default application id
 
 ```C#
  public static IHostBuilder CreateHostBuilder(string[] args) =>
@@ -42,7 +40,7 @@ AddApiSource(string configUrlVar, bool optional = false)
 
 
  ## AddApiSource (string, string, [bool])
- Override for Anonymous and Windows Authentication using Custom AppId. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
+ Override for **Anonymous or Windows Authentication** using **Custom AppId**. May be used when initializing the Host before any other configuration or services have been loaded. Requires the presence of one Environment Variable on the Client to provide the URL of the Configuration API. 
 
 ```C#
 AddApiSource(string configUrlVar, string appId, bool optional = false)
@@ -73,7 +71,7 @@ AddApiSource(string configUrlVar, string authType = null,string authSecretVar = 
 | Optional | bool | Indicates if this configuration source is optional. When set to false, an exception will be thrown if the APISource fails to connect to the API.  | true, false | false | false |
 
 
-#### EXAMPLE 2. Windows/Anonymous Authentication With Custom Application Id
+#### EXAMPLE 2 - Windows/Anonymous Authentication With Custom Application Id
 **Requirements:**
 * Environment Variables "CONFIGAPI-URL" and "CONFIGAPI-AUTHSECRET must be present on Client.
 * API must be configured to require Certificate Authentication

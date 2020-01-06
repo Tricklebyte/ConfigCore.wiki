@@ -2,24 +2,21 @@
 
  ## AddApiSource (IConfigurationBuilder, String)
 Adds the ApiClient configuration source to the builder
-<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
-<br/><br/> **Authentication:** Windows, Anonymous 
-<br/> Uses default values for **appId** (*assembly name*) and **optional** (*false*)
-
-
 ```C#
-public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string urlKeyVar)
+public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string url)
 ```
-### Parameters
-| **Parameter**   | **Type** | **Description** | **Valid Values**  
-| ----------- | ---- | -------------------- | ------------- | 
-| configUrlVar | string | Name of Environment Variable containing the URL of the configuration API. | The Configuration API URL value must include the full base address and method route without parameters. (http://localhost:5000/ConfigSettings/) 
+<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+<br/><br/>**Authentication:** Windows, Anonymous 
 
+### Parameters
+**configUrlVar** String
+<br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
+___
 ## AddApiSource (IConfigurationBuilder, String, Boolean)
 Adds the ApiClient configuration source to the builder 
-<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+<br/> May be used when initializing the Host before any services have been initialized. 
 <br/> **Authentication:** Windows, Anonymous 
-<br/> **Optional parameter**
+<br/> **Optional parameter** 
 <br/> Uses default value for **appId** (*assembly name*)
 
 ```C#
@@ -52,8 +49,8 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 Adds the ApiClient configuration source to the builder
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 
 <br/> **Authentication:** Anonymous, Windows 
-<br/> **AppId parameter**
-<br/> **Optional parameter**
+<br/> **Parameter - appId** 
+<br/> **Parameter - optional**
 
 ```C#
 public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string urlKeyVar, string appId, bool optional)

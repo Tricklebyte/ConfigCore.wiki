@@ -118,16 +118,14 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string 
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-**authType** String
+<br/>**authType** String
 <br/>Client authentication method (ApiKey, Certificate)
-**authSecret** String
+<br/>**authSecret** String
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
-**appId** String
+<br/>**appId** String
 <br/>Used to override the default search filter parameter (client assembly name) when calling the API. The API should return settings for this client only, based on the value of AppId. 
 ___
-
-
 
 ## AddApiSource (String, String, String, String, Bool)
 Adds the ApiClient configuration source to the builder
@@ -136,18 +134,18 @@ Adds the ApiClient configuration source to the builder
 ```C#
 AddApiSource(string configUrlVar, string authType, string authSecretVar, string appId, bool optional)
 ```
-### Authentication Types: ApiKey, Certificate
+<br/> **Authentication Types:** ApiKey, Certificate
 
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-**authType** String
+<br/>**authType** String
 <br/>Client authentication method (ApiKey, Certificate)
-**authSecret** String
+<br/>**authSecret** String
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
-**appId** String
+<br/>**appId** String
 <br/>Used to override the default search filter parameter (client assembly name) when calling the API. The API should return settings for this client only, based on the value of AppId. 
-**optional** Boolean
+<br/>**optional** Boolean
 <br/>Whether the configuration source is optional
 

@@ -1,5 +1,11 @@
+## AddDbSource (IConfigurationBuilder, String)
+Adds the DbClient configuration source to the builder
+<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+```C#
+public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder builder, string connStringVar)
+```
 
-### Config.Core.DbSource - Database Configuration Provider
-This custom configuration provider sources configuration data directly from a centralized configuration database.
-
-
+### Parameters
+**connStringVar** String
+<br/>   Name of Environment Variable containing the SQL Server connection string
+___

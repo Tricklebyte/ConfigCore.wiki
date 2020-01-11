@@ -8,4 +8,8 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 ### Parameters
 **connStringVar** String
 <br/>   Name of Environment Variable containing the SQL Server connection string
+
+### Defaults
+**AppId** Calling assembly name (client project name)
+<br/> **Optional** True
 ___

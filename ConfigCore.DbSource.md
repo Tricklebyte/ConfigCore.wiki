@@ -11,6 +11,22 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 <br/>   Name of Environment Variable containing the SQL Server connection string
 ___
 
+## AddDbSource (IConfigurationBuilder, String,  Boolean)
+Adds the DbClient configuration source to the builder 
+<br/> May be used when initializing the Host before any services have been loaded by DI. 
+
+```C#
+public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder builder, string connStringVar, bool optional)
+```
+
+### Parameters
+**connStringVar** String
+<br/>   Name of Environment Variable containing the SQL Server connection string
+<br/><br/>**appId** String
+<br/>Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId.
+<br/><br/>**optional** Boolean
+<br/>When false, an exception will be thrown if the client is unable to successfully connect to the database and execute the query.
+___
 ## AddDbSource (IConfigurationBuilder, String, String)
 Adds the DbClient configuration source to the builder 
 <br/> May be used when initializing the Host before any services have been loaded by DI. 
@@ -40,7 +56,7 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 <br/><br/>**appId** String
 <br/>Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId.
 <br/><br/>**optional** Boolean
-<br/>Whether the configuration source is optional
+<br/>When false, an exception will be thrown if the client is unable to successfully connect to the database and execute the query.
 ___
 
 ## AddDbSource (IConfigurationBuilder, IConfiguration, [Boolean])
@@ -57,4 +73,4 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 <br/><br/>**appId** String
 <br/>Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId.
 <br/><br/>**optional** Boolean (optional)
-<br/>Whether the configuration source is optional. Default = false
+<br/>**default: false** An exception will be thrown if the client is unable to successfully connect to the database and execute the query.

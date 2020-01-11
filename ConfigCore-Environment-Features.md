@@ -1,10 +1,28 @@
-## Environment Features
-ConfigCore provides support for three custom application environments in addition to the .NET CORE standard environments of Development, Staging, and Production. 
-* Local
-* Test
-* QA
+# IHostingEnvironmentExtensions Class
+<br/>Namespace: **ConfigCore.Extensions**
+<br/>Assembly:  **ConfigCore.Dll**
+<br/><br/>**Extension methods for IHostEnvironment**
 
-The following extension methods on IHostEnvironment are provided:
-*	IsLocal(IHostEnvironment)
-*	IsTest(IHostEnvironment)
-*	IsQA(IHostEnvironment)
+## IsLocal(IHostingEnvironment)
+Checks if the current host Environment name is "Local"
+
+```C#
+public static bool IsLocal(this IHostingEnvironment hostingEnvironment)
+```
+### Parameters
+**hostingEnvironment** String
+<br/>   An instance of IHostingEnvironment 
+### Returns
+**Boolean**
+___
+## IsLocal(IHostingEnvironment)
+Checks if the current host Environment name is "QA"
+
+```C#
+public static bool IsQA(this IHostingEnvironment hostingEnvironment)
+```
+### Parameters
+**configUrlVar** String
+<br/>   Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
+### Returns
+**Boolean**

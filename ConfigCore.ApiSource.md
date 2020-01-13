@@ -76,9 +76,9 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar)
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-<br/>**authType** String
+<br/><br/>**authType** String
 <br/>Client authentication method (ApiKey, Certificate)
-<br/>**authSecret** String
+<br/><br/>**authSecret** String
 <br/>This must be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
 ___
@@ -96,12 +96,12 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar)
 ### Parameters
 <br/>**configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-<br/>**authType** String
+<br/><br/>**authType** String
 <br/>Client authentication method (ApiKey, Certificate)
-<br/>**authSecret** String
+<br/><br/>**authSecret** String
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
-<br/> **optional** Boolean
+<br/><br/> **optional** Boolean
 <br/> Whether the configuration source is optional
 ___
 
@@ -118,12 +118,12 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string 
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-<br/>**authType** String
+<br/><br/>**authType** String
 <br/>Client authentication method (ApiKey, Certificate)
-<br/>**authSecret** String
+<br/><br/>**authSecret** String
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
-<br/>**appId** String
+<br/><br/>**appId** String
 <br/>Used to override the default search filter parameter (client assembly name) when calling the API. The API should return settings for this client only, based on the value of AppId. 
 ___
 
@@ -139,13 +139,13 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string 
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-<br/>**authType** String
+<br/><br/>**authType** String
 <br/>Client authentication method (ApiKey, Certificate)
-<br/>**authSecret** String
+<br/><br/>**authSecret** String
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
-<br/>**appId** String
+<br/><br/>**appId** String
 <br/>Used to override the default search filter parameter (client assembly name) when calling the API. The API should return settings for this client only, based on the value of AppId. 
-<br/>**optional** Boolean
+<br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional
 

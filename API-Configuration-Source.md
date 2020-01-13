@@ -1,4 +1,4 @@
- # ICOnfigurationBuilderExtensions.AddAPISource Method 
+ # IConfigurationBuilderExtensions.AddAPISource Method 
  ## Overloads
  ## AddApiSource (IConfigurationBuilder, String)
 Adds the ApiClient configuration source to the builder

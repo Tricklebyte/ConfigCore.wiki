@@ -1,6 +1,7 @@
 # IConfigurationBuilderExtensions.AddAPISource Method 
 ## Default Settings
-Where an overload does not supply a specific parameter, the following defaults will apply. All defaults may be overridden by using the [IConfiguration input parameter overload](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source#adddbsource-iconfigurationbuilder-iconfiguration-boolean)
+Where an overload does not supply a specific parameter, the following defaults will apply. 
+<br/> All defaults may be overridden by using the [IConfiguration input parameter overload](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source#adddbsource-iconfigurationbuilder-iconfiguration-boolean)
 <br/>
 <br/> **Tablename** = ConfigSetting
 <br/> Database table name where the configuration setting data is stored 
@@ -14,8 +15,8 @@ Where an overload does not supply a specific parameter, the following defaults w
 <br/>**AppIdCol** = AppId
 <br/> Database table column name used to identify the client application
 <br/>
-<br/>**AppIdVal** = AppId
-<br/> Database table column name used to identify the client application
+<br/>**AppIdVal** = Calling Assembly *(Client Application Project Name)*
+<br/> Value used to filter search results
 
 
 ## Overloads

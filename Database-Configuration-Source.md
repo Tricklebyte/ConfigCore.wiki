@@ -97,6 +97,7 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 <br/>**default: false** An exception will be thrown if the client is unable to connect to the database and execute the query.
 ### Configuration Section ConfigOptions:DbSource
 ```json
+{
 "ConfigOptions": {
     "DbSource": {
       "ConnString": "Server=(localdb)\\MSSQLLocalDB;Database=ConfigDb;...”
@@ -108,5 +109,5 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
       "SqlCommandTimeout": "0",	
     }
   }
-
+}
 ```

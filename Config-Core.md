@@ -4,7 +4,7 @@ Extension methods on IConfigurationBuilder are used to add the API Configuration
 When the configuration is built, the API Provider will use an HTTP Client to retrieve key/value settings pairs from the API and add them to the configuration like any other configuration provider.
 
 ## [ConfigCore.DbSource](https://github.com/Tricklebyte/ConfigCore/wiki/ConfigCore.DbSource/_edit#configcoredbsource---database-configuration-provider) - Database Configuration Source/Provider
-This custom configuration provider sources configuration data directly from a SQL Server database. Table and Column names used convention-based defaults for ease of configuration, but may also be overriden for flexibility.
+This custom configuration provider sources configuration data directly from a SQL Server database. Table and Column names follow convention-based defaults for ease of configuration, but may also be overridden for flexibility.
 
 ## [Environment Features](https://github.com/Tricklebyte/ConfigCore/wiki/ConfigCore-Environment-Features)
 ConfigCore provides support for three custom application environments in addition to the .NET CORE standard environments

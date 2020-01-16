@@ -1,4 +1,23 @@
 # IConfigurationBuilderExtensions.AddAPISource Method 
+## Default Settings
+Where an overload does not supply a specific parameter, the following defaults will apply. All defaults may be overridden by using the overload that accepts the IConfiguration parameter
+<br/>
+<br/> **Tablename** = ConfigSetting
+<br/> Database table name where the configuration setting data is stored 
+<br/>
+<br/>**KeyCol** = SettingKey
+<br/> Database table column name for the configuration setting key 
+<br/>
+<br/>**ValCol** = SettingValue
+<br/> Database table column name for the configuration setting value
+<br/>
+<br/>**AppIdCol** = AppId
+<br/> Database table column name used to identify the client application
+<br/>
+<br/>**AppIdVal** = AppId
+<br/> Database table column name used to identify the client application
+
+
 ## Overloads
 ## AddDbSource (IConfigurationBuilder, String)
 Adds the DbClient configuration source to the builder

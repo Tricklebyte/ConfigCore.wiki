@@ -1,4 +1,4 @@
-# IConfigurationBuilderExtensions.AddAPISource Method 
+# IConfigurationBuilderExtensions.AddDbSource Method 
 ## Default Settings
 Where an overload does not supply a specific parameter, the following defaults will apply. 
 <br/> All defaults may be overridden by using the [IConfiguration input parameter overload](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source#adddbsource-iconfigurationbuilder-iconfiguration-boolean)
@@ -16,9 +16,10 @@ Where an overload does not supply a specific parameter, the following defaults w
 <br/> Database table column name used to identify the client application
 <br/>
 <br/>**AppIdVal** = Calling Assembly *(Client Application Project Name)*
-<br/> Value used to filter search results
-
-
+<br/> Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId.
+<br/>
+<br/>**SqlCommandTimeout** = 0
+<br/> Timeout value in seconds used by the SQL Command. (0 = infinite)
 ## Overloads
 ## AddDbSource (IConfigurationBuilder, String)
 Adds the DbClient configuration source to the builder
@@ -88,11 +89,24 @@ Adds the DbClient configuration source to the builder
 ```C#
 public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder builder, IConfiguration config, bool optional = false)
 ```
-
 ### Parameters
-**config** String
-<br/>   Name of Environment Variable containing the SQL Server connection string
-<br/><br/>**appId** String
-<br/>Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId.
+**config** IConfiguration
+<br/>   IConfiguration 
+<br/> Implementation of IConfiguration - must contain configuration section ConfigOptions:DbSource
 <br/><br/>**optional** Boolean (optional)
 <br/>**default: false** An exception will be thrown if the client is unable to connect to the database and execute the query.
+### Configuration Section ConfigOptions:DbSource
+```json
+"ConfigOptions": {
+    "DbSource": {
+      "ConnString": "Server=(localdb)\\MSSQLLocalDB;Database=ConfigDb;...”
+      "KeyCol": "SettingKey",
+      "TableName": "ConfigSetting",
+      "ValCol": "SettingVal",
+      "AppIdCol": "AppId",
+      "AppIdVal": "CustomAppName",
+      "SqlCommandTimeout": "0",	
+    }
+  }
+
+```

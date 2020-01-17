@@ -45,8 +45,6 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 ### Parameters
 **connStringVar** String
 <br/>   Name of Environment Variable containing the SQL Server connection string
-<br/><br/>**appId** String
-<br/>Used as the search filter parameter when calling the API. The API should return settings for this client only, based on the value of AppId.
 <br/><br/>**optional** Boolean
 <br/>When false, an exception will be thrown if the client is unable to connect to the database and execute the query.
 ___

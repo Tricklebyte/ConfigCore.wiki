@@ -92,7 +92,7 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 ### Parameters
 **config** IConfiguration
 <br/>   IConfiguration 
-<br/> Implementation of IConfiguration - must contain configuration section ConfigOptions:DbSource
+<br/> Implementation of IConfiguration - must contain configuration section **ConfigOptions:DbSource**
 <br/><br/>**optional** Boolean (optional)
 <br/>**default: false** An exception will be thrown if the client is unable to connect to the database and execute the query.
 ### Configuration Section ConfigOptions:DbSource

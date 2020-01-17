@@ -100,7 +100,7 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
 {
 "ConfigOptions": {
     "DbSource": {
-      "ConnString": "Server=(localdb)\\MSSQLLocalDB;Database=ConfigDb;”,
+     "ConnString": "Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;",
       "TableName": "ConfigSetting",
       "KeyCol": "SettingKey",
       "ValCol": "SettingVal",

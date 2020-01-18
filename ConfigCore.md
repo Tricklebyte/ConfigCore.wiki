@@ -6,7 +6,7 @@ When the configuration is built, the API Provider will use an HTTP Client to ret
 ## [ConfigCore.DbSource](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source) - Database Configuration Source/Provider
 This custom configuration provider sources configuration data directly from a SQL Server database. Table and Column names follow convention-based defaults for ease of configuration, but may also be overridden for flexibility.
 
-## [Environment Features](https://github.com/Tricklebyte/ConfigCore/wiki/ConfigCore-Environment-Features)
+## [Environment Features](https://github.com/Tricklebyte/ConfigCore/wiki/Environment-Features)
 ConfigCore provides support for three custom application environments in addition to the .NET CORE standard environments
 * Local
 * Test

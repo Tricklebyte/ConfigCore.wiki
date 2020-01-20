@@ -61,7 +61,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
    * Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
    * Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
    * Copy the encrypted version of the connection string, including prefix, in the CryptoConsole output window.
-<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
+![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
    * Paste the encrypted connection string, including prefix, back into the appsettings.json file of the WebApp, replacing the plaintext version.
 <br/> **appsettings.json - Web Application** 
 ```json
@@ -70,9 +70,8 @@ In this example, there is a connection string in appsettings.json of a Web Appli
   }
 ```
 ### STEP 2 - Configure Web Application 
-* Add configuration section **ConfigOptions:Cryptography** to Web App configuration.
+* Add configuration section **ConfigOptions:Cryptography** to Web App configuration in addition to the encrypted connection string.
 <br/> The decrypting Web Application and the encrypting console application must use the same cryptography settings.
-<br/> Add these to the WebApp configuration in addition to the encrypted connection string
 <br/> **appsettings.json - Web Application** 
 ```json
 {
@@ -88,3 +87,4 @@ In this example, there is a connection string in appsettings.json of a Web Appli
   }
 }
 ```
+* Add 

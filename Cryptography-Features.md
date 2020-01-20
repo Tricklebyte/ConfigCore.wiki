@@ -39,7 +39,7 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 ```
 #### Encrypt the value using console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
 
-##### Step 1 - Configure CryptoConsole appsettings.json
+##### 1 - Configure CryptoConsole appsettings.json
 **appsettings.json**
 ```json
 {
@@ -52,15 +52,13 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
   }
 }
 ```
-#### Step 2 - Launch CryptoConsole
+##### 2 - Launch CryptoConsole and encrypt the value
 <br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
-<br/>1. Enter **E** to ENCRYPT a value
+<br/><br/>1. Enter **E** to ENCRYPT a value
 <br/>2. Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
 <br/>3. Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
-
-<br/>**Encryption Results**
-<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
 <br/>4. Copy the encrypted value, including the Prefix, to your configuration setting source. 
+<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
 <br/> **appsettings.json** 
 ```json
 "ConnectionStrings": {

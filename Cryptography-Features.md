@@ -18,24 +18,16 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
     }
   }
 ```
+<br/>**ClientScope** string
+<br/>  Client-based purpose string that is used to create the Data Protection Provider. The decrypting client must present the same ClientScope string as the encrypting client for the decryption operation to succeed. 
+<br/><br/>**EncValPrefix** String
+<br/> This string prefix is automatically added to the encrypted value after encryption, and automatically removed prior to decryption. It is used by the library to identify encrypted values in the configuration during the process of configuration decryption. If the encrypted value does not have the prefix, it will not be decrypted.
+<br/><br/>**KeyStore** String
+<br/>UNC shared folder path for key storage. All encrypting and decrypting clients require folder access. DPAPI automatically manages and protects the keys.
 
-### ENCRYPT
-*
+## Encryption Workflow using console application CryptoConsole
 
 
 
 
-## ICryptoHelper interface 
-Namespace: ConfigCore.Cryptography.CryptoHelper
-<br/> Assembly : ConfigCore.dll
 
-### Helper class handles low-level encryption and decryption operations.
-* Used by sample console app, **ConfigCore.CryptoConsole**, to encrypt settings.
-* Also used by **IConfiguration.Decrypt** extension method to decrypt all encrypted settings found in the built configuration.
-
-#### Constructor
-```C#
- public CryptoHelper(IDataProtectionProvider provider)
-```
-### Parameters
-<br/>provider **IDataProtectionProvider**

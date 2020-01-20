@@ -26,7 +26,8 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 <br/>UNC shared folder path for key storage. All encrypting and decrypting clients require folder access. DPAPI automatically manages and protects the keys.
 
 ## Encryption Workflow using console application CryptoConsole
-
+* Launch the sample console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
+<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
 
 
 

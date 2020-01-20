@@ -57,8 +57,9 @@ In this example, there is a connection string in appsettings.json of our Web App
 <br/><br/>1. Enter **E** to ENCRYPT a value
 <br/>2. Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
 <br/>3. Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
-<br/>4. Copy the encrypted value, including the Prefix, to your configuration setting source. 
+
 <br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
+<br/>4. Copy the encrypted value, including the Prefix, to your configuration setting source. 
 <br/> **appsettings.json** 
 ```json
 "ConnectionStrings": {

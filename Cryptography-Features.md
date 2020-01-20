@@ -10,6 +10,7 @@ This should be done when the hosting environment is less secure or the data is e
 ## Encryption/Decryption Configuration Settings
 All encrypting and decrypting clients require Configuration Section **ConfigOptions:Cryptography**
 ```json
+{
 "ConfigOptions": {
     "Cryptography": {
       "ClientScope": "SharedSecretForClientAccess",
@@ -17,6 +18,7 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
       "KeyStore": "\\\\localhost\\Share\\temp-keys"
     }
   }
+}
 ```
 <br/>**ClientScope** string
 <br/>  Client-based purpose string that is used to create the Data Protection Provider. The decrypting client must present the same ClientScope string as the encrypting client for the decryption operation to succeed. 
@@ -26,14 +28,44 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 <br/>UNC shared folder path for key storage. All encrypting and decrypting clients require folder access. DPAPI automatically manages and protects the keys.
 
 ## Encryption Workflow using console application CryptoConsole
-* Launch the sample console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
-<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
+### Encrypted Connection String Example
+<br/> In this example, there is a connection string in appsettings.json of our Web Application that we want to encrypt.
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;"
+  }
+}
+```
+#### Encrypt the value using console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
 
+##### Step 1 - Configure CryptoConsole appsettings.json
+**appsettings.json**
+```json
+{
+  "ConfigOptions": {
+    "Cryptography": {
+      "ClientScope": "SharedSecretForClientAccess",
+      "EncValPrefix": "<(*_*)>",
+      "KeyStore": "\\\\localhost\\Share\\temp-keys"
+    }
+  }
+}
+```
+#### Step 2 - Launch CryptoConsole
+<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
 <br/>1. Enter **E** to ENCRYPT a value
 <br/>2. Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
 <br/>3. Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
+
+<br/>**Encryption Results**
+<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
 <br/>4. Copy the encrypted value, including the Prefix, to your configuration setting source. 
 <br/> **appsettings.json** 
-
+```json
+"ConnectionStrings": {
+    "DefaultConnection": "<(*_*)>CfDJ8HG0D3XUOidEr4kYVy-7Np5Onl7-zgAsZ29C_Yej8YYXcTzOlMm0qXu8hMfp6hbL4Wy3dUgIkoW1FWwMdZNrAAWC4kC1sYVu0T-yJrMoKDWzKDwF1QofyTNn75XVq0ed4-9QGHcqbo8y8Clp0ZbQJCsjwQqde5UsjytMf97mSbRdEXLf_P3476YOJ0NmQ_50zdAODOgT-FncnC4q5-rM4U3r7rXJ2whrxowzYasA_Wy8"
+  }
+```
 
 

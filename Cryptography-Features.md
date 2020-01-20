@@ -29,6 +29,11 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 * Launch the sample console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
 <br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
 
+<br/>1. Enter **E** to ENCRYPT a value
+<br/>2. Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
+<br/>3. Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
+<br/>4. Copy the encrypted value, including the Prefix, to your configuration setting source. 
+<br/> **appsettings.json** 
 
 
 

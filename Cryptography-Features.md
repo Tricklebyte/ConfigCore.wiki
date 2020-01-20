@@ -29,7 +29,7 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 
 ## Encryption Workflow using console application CryptoConsole
 ### Encrypted Connection String Example
-<br/> In this example, there is a connection string in appsettings.json of our Web Application that we want to encrypt.
+In this example, there is a connection string in appsettings.json of our Web Application that we want to encrypt.
 ```json
 {
   "ConnectionStrings": {
@@ -53,7 +53,7 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 }
 ```
 ##### 2 - Launch CryptoConsole and encrypt the value
-<br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
+<br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
 <br/><br/>1. Enter **E** to ENCRYPT a value
 <br/>2. Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
 <br/>3. Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)

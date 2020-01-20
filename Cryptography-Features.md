@@ -53,14 +53,16 @@ In this example, there is a connection string in appsettings.json of a Web Appli
   }
 }
 ```
-* **Launch CryptoConsole and Encrypt the Connection String**
+* **Launch CryptoConsole
 <br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
-<br/><br/>1. Enter **E** to ENCRYPT a value
-<br/>2. Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
-<br/>3. Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
-<br/>4. Copy the encrypted version of the connection string in the CryptoConsole output window.
+* **Encrypt Connection String**
+
+   * Enter **E** to ENCRYPT a value
+   * Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
+   * Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
+   * Copy the encrypted version of the connection string in the CryptoConsole output window.
 <br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
-* Paste the encrypted connection string back into the appsettings.json file of the WebApp, replacing the plaintext version.
+   * Paste the encrypted connection string, including prefix, back into the appsettings.json file of the WebApp, replacing the plaintext version.
 <br/> **appsettings.json** 
 ```json
 "ConnectionStrings": {

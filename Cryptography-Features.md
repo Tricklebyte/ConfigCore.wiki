@@ -41,7 +41,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
 
 * **Configure CryptoConsole**
 <br> Configure appsettings.json in the CryptConsole project folder (or any other configuration source loaded by CryptoConsole).
-**appsettings.json**
+<br/>**appsettings.json - CryptoConsole**
 ```json
 {
   "ConfigOptions": {
@@ -60,14 +60,31 @@ In this example, there is a connection string in appsettings.json of a Web Appli
    * Enter **E** to ENCRYPT a value
    * Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
    * Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
-   * Copy the encrypted version of the connection string in the CryptoConsole output window.
+   * Copy the encrypted version of the connection string, including prefix, in the CryptoConsole output window.
 <br/><br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
    * Paste the encrypted connection string, including prefix, back into the appsettings.json file of the WebApp, replacing the plaintext version.
-<br/> **appsettings.json** 
+<br/> **appsettings.json - Web Application** 
 ```json
 "ConnectionStrings": {
     "DefaultConnection": "<(*_*)>CfDJ8HG0D3XUOidEr4kYVy-7Np5Onl7-zgAsZ29C_Yej8YYXcTzOlMm0qXu8hMfp6hbL4Wy3dUgIkoW1FWwMdZNrAAWC4kC1sYVu0T-yJrMoKDWzKDwF1QofyTNn75XVq0ed4-9QGHcqbo8y8Clp0ZbQJCsjwQqde5UsjytMf97mSbRdEXLf_P3476YOJ0NmQ_50zdAODOgT-FncnC4q5-rM4U3r7rXJ2whrxowzYasA_Wy8"
   }
 ```
-
-
+### STEP 2 - Configure Web Application 
+* Add configuration section **ConfigOptions:Cryptography** to Web App configuration.
+<br/> The decrypting Web Application and the encrypting console application must use the same cryptography settings.
+<br/> Add these to the WebApp configuration in addition to the encrypted connection string
+<br/> **appsettings.json - Web Application** 
+```json
+{
+  "ConfigOptions": {
+    "Cryptography": {
+      "ClientScope": "SharedSecretForClientAccess",
+      "EncValPrefix": "<(*_*)>",
+      "KeyStore": "\\\\localhost\\Share\\temp-keys"
+    }
+  },
+"ConnectionStrings": {
+    "DefaultConnection": "<(*_*)>CfDJ8HG0D3XUOidEr4kYVy-7Np5Onl7-zgAsZ29C_Yej8YYXcTzOlMm0qXu8hMfp6hbL4Wy3dUgIkoW1FWwMdZNrAAWC4kC1sYVu0T-yJrMoKDWzKDwF1QofyTNn75XVq0ed4-9QGHcqbo8y8Clp0ZbQJCsjwQqde5UsjytMf97mSbRdEXLf_P3476YOJ0NmQ_50zdAODOgT-FncnC4q5-rM4U3r7rXJ2whrxowzYasA_Wy8"
+  }
+}
+```

@@ -63,7 +63,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
    * Copy the encrypted version of the connection string, including prefix, in the CryptoConsole output window.
 ![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
    * Paste the encrypted connection string, including prefix, back into the appsettings.json file of the WebApp, replacing the plaintext version.
-<br/> **appsettings.json - Web Application** 
+<br/><br/> **appsettings.json - Web Application** 
 ```json
 "ConnectionStrings": {
     "DefaultConnection": "<(*_*)>CfDJ8HG0D3XUOidEr4kYVy-7Np5Onl7-zgAsZ29C_Yej8YYXcTzOlMm0qXu8hMfp6hbL4Wy3dUgIkoW1FWwMdZNrAAWC4kC1sYVu0T-yJrMoKDWzKDwF1QofyTNn75XVq0ed4-9QGHcqbo8y8Clp0ZbQJCsjwQqde5UsjytMf97mSbRdEXLf_P3476YOJ0NmQ_50zdAODOgT-FncnC4q5-rM4U3r7rXJ2whrxowzYasA_Wy8"

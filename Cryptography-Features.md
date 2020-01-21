@@ -39,7 +39,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
 ```
 ### STEP 1 - Encrypt the value using console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
 
-* **Configure CryptoConsole**
+#### Configure CryptoConsole
 <br> Configure appsettings.json in the CryptConsole project folder (or any other configuration source loaded by CryptoConsole).
 <br/>**appsettings.json - CryptoConsole**
 ```json
@@ -53,16 +53,16 @@ In this example, there is a connection string in appsettings.json of a Web Appli
   }
 }
 ```
-* **Launch CryptoConsole
+#### Launch CryptoConsole
 <br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsole.png)
-* **Encrypt Connection String**
+#### Encrypt Connection String**
 
    * Enter **E** to ENCRYPT a value
    * Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
    * Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
-   * Copy the encrypted version of the connection string, including prefix, in the CryptoConsole output window.
-![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
-   * Paste the encrypted connection string, including prefix, back into the appsettings.json file of the WebApp, replacing the plaintext version.
+#### Copy the encrypted version of the connection string**, including prefix, in the CryptoConsole output window.
+<br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
+#### Paste the encrypted connection string**, including prefix, back into the appsettings.json file of the WebApp, replacing the plaintext version.
 <br/><br/> **appsettings.json - Web Application** 
 ```json
 "ConnectionStrings": {
@@ -70,8 +70,8 @@ In this example, there is a connection string in appsettings.json of a Web Appli
   }
 ```
 ### STEP 2 - Configure Web Application 
-* Add configuration section **ConfigOptions:Cryptography** to Web App configuration in addition to the encrypted connection string.
-<br/> The decrypting Web Application and the encrypting console application must use the same cryptography settings.
+#### Add configuration section **ConfigOptions:Cryptography** to Web App configuration in addition to the encrypted connection string.
+The decrypting web application and the encrypting console application must use the same cryptography settings.
 <br/> **appsettings.json - Web Application** 
 ```json
 {
@@ -87,4 +87,5 @@ In this example, there is a connection string in appsettings.json of a Web Appli
   }
 }
 ```
-* Add 
+* 
+Use the **IConfiguration.Decrypt** Extension method to decrypt the configuration loaded by Dependency Injection.

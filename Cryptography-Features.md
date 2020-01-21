@@ -70,7 +70,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
   }
 ```
 ### STEP 2 - Configure Web Application 
-#### Add configuration section **ConfigOptions:Cryptography** to Web App configuration in addition to the encrypted connection string.
+#### Add configuration section ConfigOptions:Cryptography to Web App configuration
 The decrypting web application and the encrypting console application must use the same cryptography settings.
 <br/> **appsettings.json - Web Application** 
 ```json

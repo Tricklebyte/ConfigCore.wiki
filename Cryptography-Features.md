@@ -87,5 +87,6 @@ The decrypting web application and the encrypting console application must use t
   }
 }
 ```
-* 
+#### Add IConfiguration.Decrypt Extension Method to Startup.ConfigureServices
 Use the **IConfiguration.Decrypt** Extension method to decrypt the configuration loaded by Dependency Injection.
+

@@ -69,7 +69,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
     "DefaultConnection": "<(*_*)>CfDJ8HG0D3XUOidEr4kYVy-7Np5Onl7-zgAsZ29C_Yej8YYXcTzOlMm0qXu8hMfp6hbL4Wy3dUgIkoW1FWwMdZNrAAWC4kC1sYVu0T-yJrMoKDWzKDwF1QofyTNn75XVq0ed4-9QGHcqbo8y8Clp0ZbQJCsjwQqde5UsjytMf97mSbRdEXLf_P3476YOJ0NmQ_50zdAODOgT-FncnC4q5-rM4U3r7rXJ2whrxowzYasA_Wy8"
   }
 ```
-### STEP 2 - Configure Web Application 
+### STEP 2 - Web Application Configuration 
 #### Add configuration section ConfigOptions:Cryptography to Web App configuration
 The decrypting web application and the encrypting console application must use the same cryptography settings.
 <br/> **appsettings.json - Web Application** 
@@ -87,6 +87,31 @@ The decrypting web application and the encrypting console application must use t
   }
 }
 ```
+### STEP 3 - Web Application Startup.cs
 #### Add IConfiguration.Decrypt Extension Method to Startup.ConfigureServices
 Use the **IConfiguration.Decrypt** Extension method to decrypt the configuration loaded by Dependency Injection.
+The extension method requires an implementation of ICryptoHelper, which we must first retrieve from DI:
+```c#
+public void ConfigureServices(IServiceCollection services)
+        {
+            // Add Data Protection Services using the configuration loaded from DI. 
+            // This is required to add Microsoft Data Protection services to DI, and to create a service for ICryptoHelper which performs the cryptography tasks.
+            // The configuration may contain encrypted setting values that need to be decrypted
+            // The configuration must have section ConfigOptions:Cryptography with plain text values for ClientScope, EncValPrefix, and KeyStore.
+            // These configuration values are required to initialize encyrption services, so they must be in plain text.
+            services.AddDataProtectionServices(Configuration);
+           
+          // Get the DPAPI Service provider which a dependency of CryptoHelper  
+            var serviceProvider = services.BuildServiceProvider();
+
+            //Add ICryptoHelper, with its dependency, to DI
+            ICryptoHelper crypto = serviceProvider.GetRequiredService<ICryptoHelper>();
+           
+            //  DECRYPT the configuration values - Setting values will be decrypted if they begin with the Encrypted Value Prefix (EncValPrefix)
+            Configuration.Decrypt(crypto);
+
+            // Use decrypted configuration to initialize other services like data access, authentication, and authorization
+            // other services...
+
+```
 

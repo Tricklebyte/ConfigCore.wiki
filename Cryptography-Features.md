@@ -96,7 +96,6 @@ public void ConfigureServices(IServiceCollection services)
         {
             // Add Data Protection Services using the configuration loaded from DI. 
             // This is required to add Microsoft Data Protection services to DI, and to create a service for ICryptoHelper which performs the cryptography tasks.
-            // The configuration may contain encrypted setting values that need to be decrypted
             // The configuration must have section ConfigOptions:Cryptography with plain text values for ClientScope, EncValPrefix, and KeyStore.
             // These configuration values are required to initialize encyrption services, so they must be in plain text.
             services.AddDataProtectionServices(Configuration);

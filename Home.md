@@ -1,4 +1,5 @@
 # ConfigCore
+https://github.com/Tricklebyte/ConfigCore/blob/master/img/ConfigIcon.png
 Secure, Centralized configuration for .NET CORE applications
 * API Client Configuration Source 
 * SQL Server Client Configuration Source

@@ -32,11 +32,8 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 <br/><br/>**KeyStore** String
 <br/>UNC shared folder path for key storage. All encrypting and decrypting clients require folder access. DPAPI automatically manages and protects the keys. This shared UNC folder is required for the examples and unit tests in this project. 
 
-## Encryption Workflow using console application CryptoConsole
-### Encrypted Connection String Example [*(Quickstart 6-EncryptedConfig)*](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/6-EncryptedConfig)
+## Encrypted Connection String Example 
 In this example, there is a connection string in appsettings.json of a Web Application that we want to encrypt.
-After decrypting the Connection String we are going to simply display it in the Client UI.
-In a real application you would use to initialize other services, or build a final configuration
 ```json
 {
   "ConnectionStrings": {
@@ -44,6 +41,8 @@ In a real application you would use to initialize other services, or build a fin
   }
 }
 ```
+<br/>After decrypting the Connection String we are going to simply display it in the Client UI.
+<br/>In a real application you would use the decrypted connection string to initialize other services, or build a final configuration using a database source.
 ### STEP 1 - Encrypt the value using console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
 
 #### Configure CryptoConsole
@@ -122,5 +121,5 @@ public void ConfigureServices(IServiceCollection services)
 
 ```
 ### Results
-In this example the decrypted connection string is simply displayed in the client UI.
+The decrypted connection string is displayed on the Index page of the client UI.
 <br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoResult.png)

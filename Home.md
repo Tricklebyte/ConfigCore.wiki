@@ -22,6 +22,6 @@ ConfigCore provides support for three custom application environments in additio
 * Test
 * QA
 
-## [Samples](https://github.com/Tricklebyte/ConfigCore/tree/master/samples)
+## [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples)
 Pre-configured APIs, Clients, and complete quickstart solutions are provided to demonstrate all features.
 

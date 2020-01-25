@@ -1,5 +1,3 @@
-# API Requirements
-
 ## Api GET method
 The API must expose a GET method with one route string parameter for the applicationId, i.e. Client Id.
 

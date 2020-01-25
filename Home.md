@@ -13,7 +13,7 @@ When the configuration is built, the API Provider will use an HTTP Client to ret
 ## [ConfigCore.DbSource](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source) - Database Configuration Source/Provider
 This custom configuration provider sources configuration data directly from a SQL Server database. Table and Column names follow convention-based defaults for ease of configuration, but may also be overridden for flexibility.
 
-## Cryptography Features
+## [Cryptography Features](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Features)
 ConfigCore uses Microsoft Data Protection to encrypt sensitive configuration data prior to storage in the configuration source. The configuration settings are decrypted by the client after being loaded from DI.
 
 ## [Environment Features](https://github.com/Tricklebyte/ConfigCore/wiki/Environment-Features)

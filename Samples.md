@@ -1,3 +1,7 @@
-# Quickstart solutions may be found in the [Samples](https://github.com/Tricklebyte/ConfigCore/tree/master/samples) directory.
-## APISPreconfigured Quickstart Solutions are included for common use cases:
-### [1-ApiConfig_Anonymous](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/1-ApiConfig_Anonymous) Configuration api using anonymous authentication. Razor client builds configuration from api settings and displays
+# Api Clients
+
+
+
+# [Quickstart Solutions](https://github.com/Tricklebyte/ConfigCore/tree/master/samples) directory.
+## Preconfigured Quickstart Solutions:
+* [1-ApiConfig_Anonymous](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/1-ApiConfig_Anonymous) 

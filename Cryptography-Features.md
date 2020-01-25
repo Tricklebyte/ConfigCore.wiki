@@ -1,6 +1,10 @@
 # Configuration Encryption/Decryption
 It is sometimes desired to encrypt sensitive configuration data like connection strings and authentication secrets.
-This should be done when the hosting environment is less secure or the data is extremely sensitive, and using a centralized configuration source is not possible.
+This should be done based on the sensitivity of the data and the security of your hosting environment. 
+## Option 1 - Transparent Data Encryption (TDE)
+The easiest method of encrypting configuration data at rest is to centralize configuration data using a DBMS that supports TDE. <br/>**ConfigCore.DbSource** may be used to query settings directly from an encrypted SQL Server database. <br/>**ConfigCore.ApiSource** may be used to query settings from an API that uses any DBMS with TDE - like Oracle or DB2. 
+## Option 2 - **ConfigCore Cryptography Features**
+When a centralized configuration source using TDE is not possible, ConfigCore offers cryptography features that allow you to apply encryption on a per-setting basis.
 
 * ConfigCore utilizes the Microsoft Data Protection API.
 * Settings must first be encrypted using DPAPI, then stored in encrypted form. A sample console app, **CryptoConsole** is provided to encrypt settings. See project folder Samples\Cryptography\CrypoConsole

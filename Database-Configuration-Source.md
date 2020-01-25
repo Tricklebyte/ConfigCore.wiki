@@ -109,5 +109,5 @@ public static IConfigurationBuilder AddDbSource(this IConfigurationBuilder build
   }
 }
 ```
-### Refer to the [Db Config Client Sample Project](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient) for a fully configured example.
-SQL Setup scripts are also provided in the [Samples/SQL](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient/SQL) directory.
+#### Refer to the [Db Config Client Sample Project](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient) for a fully configured example.
+#### SQL Setup scripts are also provided in the [Samples/SQL](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient/SQL) directory.

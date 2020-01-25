@@ -1,10 +1,11 @@
 # Configuration Encryption/Decryption
 It is sometimes desired to encrypt sensitive configuration data like connection strings and authentication secrets.
-This should be done based on the sensitivity of the data and the security of your hosting environment. 
+This should be done when required by the sensitivity of the data and the security of the hosting environment. 
 ## Option 1 - Transparent Data Encryption (TDE)
-The easiest method of encrypting configuration data at rest is to centralize configuration data using a DBMS that supports TDE. <br/>**ConfigCore.DbSource** may be used to query settings directly from an encrypted SQL Server database. <br/>**ConfigCore.ApiSource** may be used to query settings from an API that uses any DBMS with TDE - like Oracle or DB2. 
+The easiest method of encrypting configuration data at rest is to centralize configuration data using a DBMS that supports TDE. <br/>**ConfigCore.ApiSource** may be used to query settings from an API that uses any DBMS with TDE - like SQL, Oracle, or DB2. 
+<br/>**ConfigCore.DbSource** may be used to query settings directly from an encrypted SQL Server database. 
 ## Option 2 - **ConfigCore Cryptography Features**
-When a centralized configuration source using TDE is not possible, ConfigCore offers cryptography features that allow you to apply encryption on a per-setting basis.
+When a centralized configuration source using TDE is not possible, ConfigCore offers cryptography features that allow you to apply encryption on a per-setting basis. You also may combine the two approaches and use ConfigCore to encrypt the locally-stored connection string for the TDE database. 
 
 * ConfigCore utilizes the Microsoft Data Protection API.
 * Settings must first be encrypted using DPAPI, then stored in encrypted form. A sample console app, **CryptoConsole** is provided to encrypt settings. See project folder Samples\Cryptography\CrypoConsole
@@ -34,6 +35,8 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 ## Encryption Workflow using console application CryptoConsole
 ### Encrypted Connection String Example
 In this example, there is a connection string in appsettings.json of a Web Application that we want to encrypt.
+After decrypting the Connection String we are going to simply display it in the Client UI.
+In a real application you would use to initialize other services, or build a final configuration
 ```json
 {
   "ConnectionStrings": {
@@ -64,7 +67,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
    * Enter **E** to ENCRYPT a value
    * Enter the setting name to encrypt (*ConnectionStrings:DefaultConnection*)
    * Enter the setting value to encrypt (*Server = (localdb)\\mssqllocaldb;Database=ConfigDb;Trusted_Connection=True;MultipleActiveResultSets=True;*)
-#### Copy the encrypted version of the connection string**, including prefix, in the CryptoConsole output window.
+#### Copy the encrypted version of the connection string, including prefix, from the CryptoConsole output window.
 <br/>![image not found](https://github.com/Tricklebyte/ConfigCore/blob/master/img/CryptoConsoleFinish.png)
 #### Paste the encrypted connection string**, including prefix, back into the appsettings.json file of the WebApp, replacing the plaintext version.
 <br/><br/> **appsettings.json - Web Application** 
@@ -114,7 +117,10 @@ public void ConfigureServices(IServiceCollection services)
             Configuration.Decrypt(crypto);
 
             // Use decrypted configuration to initialize other services like data access, authentication, and authorization
+            
             // other services...
 
 ```
+### Results
+In this example the decrypted connection string is simply displayed in the client UI.
 

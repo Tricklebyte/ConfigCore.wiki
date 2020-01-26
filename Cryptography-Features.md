@@ -6,13 +6,14 @@ The easiest method of encrypting configuration data at rest is to centralize con
 <br/>**ConfigCore.DbSource** may be used to query settings directly from an encrypted SQL Server database. 
 ## Option 2 - **ConfigCore Cryptography Features**
 When a centralized configuration source using TDE is not possible, ConfigCore offers cryptography features that allow you to apply encryption on a per-setting basis. You also may combine the two approaches and use ConfigCore to encrypt the locally-stored connection string for the TDE database. 
-## 
-* ConfigCore utilizes the Microsoft Data Protection API.
-* Settings must first be encrypted using DPAPI, then stored in encrypted form. A sample console app, **CryptoConsole** is provided to encrypt settings. See project folder Samples\Cryptography\CrypoConsole
-* When the application loads the configuration, the values will still be in encrypted form.
-* The ConfigCore IConfiguration.Decrypt Extension method is called after the configuration is built to decrypt all encrypted values found in the configuration.  
 
-## Encryption/Decryption Configuration Settings
+* ConfigCore utilizes the Microsoft Data Protection API.
+* Settings must first be encrypted using DPAPI, then stored in encrypted form. 
+* When the client application loads the configuration, the values will still be in encrypted form.
+* The ConfigCore IConfiguration.Decrypt Extension method is called after the configuration is built to decrypt all encrypted values found in the configuration.  
+* [ConfigCore.ICryptoHelper](https://github.com/Tricklebyte/ConfigCore/wiki/ICryptoHelper) provides methods for encrypting and decrypting app settings.
+* A sample interactive console application, [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole) is also provided to encrypt settings prior to saving in the configuration source. 
+## Configuration Settings required for Encryption/Decryption 
 All encrypting and decrypting clients require Configuration Section **ConfigOptions:Cryptography**
 ```json
 {

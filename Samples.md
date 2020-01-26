@@ -5,7 +5,12 @@ Apis demonstrate controller methods and authentication settings required to supp
 ## [Sample Clients](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients) 
 ConfigCore client sample projects are provided to demonstrate different features and authentication types. 
 * Api Clients configured for four different authentication types.
-* Db Client uses SQL Server without Entity Framework. ([SQL Setup Scripts](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/SQL) also provided)
+* Db Client uses SQL Server without Entity Framework.
+   * The SQL Setup Scripts used to create and populate the example the database are provided in directory: [Samples\SQL](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/SQL)
+## [Cryptography Samples](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts)
+* The [Certificates](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/Certificates) used in the examples, and the [Powershell Scripts](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/Certificates/Powershell) used to create them, are provided.
+* [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole) - interactive console application that is ready to use for encrypting app settings that can later be decrypted by ConfigCore clients.
+
 ## [Quickstart Solutions](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts)
 * [1-ApiConfig_Anonymous](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/1-ApiConfig_Anonymous) <br/> Basic example of the configuration api and client using anonymous authentication. The client application builds its configuration using data obtained from the api and displays it on the main screen.
 * [2-ApiConfig_ApiKey](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/2-ApiConfig_ApiKey) <br/> Example Configuration API and client solution using ApiKey Authentication

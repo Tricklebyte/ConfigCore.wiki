@@ -4,7 +4,7 @@ Apis demonstrate controller methods and authentication settings required to supp
 
 ## [Sample Clients](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients) 
 ConfigCore client sample projects are provided to demonstrate different features and authentication types. 
-* Api Clients configured for four different authentication types.
+* [Api Clients](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients) configured for four different authentication types.
 * [Db Client](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient) uses SQL Server without Entity Framework.
 * [Encrypted Config Client](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/EncryptedConfigClient) decrypts encrypted settings after configuration build.
 ## [Cryptography Samples](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts)

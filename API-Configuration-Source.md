@@ -151,5 +151,5 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string 
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional
 
-#### Refer to the [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples) page for example clients, APIs, and fully configured Solutions.
+### Refer to the [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples) page for example Clients, APIs, and fully configured Solutions.
 

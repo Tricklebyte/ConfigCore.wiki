@@ -32,7 +32,7 @@ All encrypting and decrypting clients require Configuration Section **ConfigOpti
 <br/><br/>**KeyStore** String
 <br/>UNC shared folder path for key storage. All encrypting and decrypting clients require folder access. DPAPI automatically manages and protects the keys. This shared UNC folder is required for the examples and unit tests in this project. 
 
-## Encrypted Connection String Example 
+## Example - Encrypted Connection String  
 In this example, there is a connection string in appsettings.json of a Web Application that we want to encrypt.
 ```json
 {

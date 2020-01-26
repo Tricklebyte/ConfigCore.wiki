@@ -16,6 +16,9 @@ This custom configuration provider sources configuration data directly from a SQ
 
 ## [Cryptography Features](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Features)
 ConfigCore uses Microsoft Data Protection to encrypt sensitive configuration data prior to storage in the configuration source. The configuration settings are decrypted by the client after being loaded from DI.
+<br/><br/>**ICryptoHelper** - Provides low-level encryption and decryption functionality
+<br/><br/>**CryptoConsole** - Sample interactive console application that uses ICryptoHelper to encrypt strings that can later be decrypted by ConfigCore clients.
+
 
 ## [Environment Features](https://github.com/Tricklebyte/ConfigCore/wiki/Environment-Features)
 ConfigCore provides support for three custom application environments in addition to the .NET CORE standard environments

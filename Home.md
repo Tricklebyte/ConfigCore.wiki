@@ -4,7 +4,7 @@
 * API Client Configuration Source 
 * SQL Server Client Configuration Source
 * Encryption of sensitive configuration data at rest
-* Support for additional hosting environment names
+* Support for additional host environment names
 
 ## [ConfigCore.ApiSource](https://github.com/Tricklebyte/ConfigCore/wiki/API-Configuration-Source) - API Configuration Source/Provider
 Custom IConfigurationProvider uses an HTTP client to retrieve configuration data from a REST API.

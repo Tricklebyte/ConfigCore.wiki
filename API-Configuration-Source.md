@@ -13,7 +13,8 @@ Anonymous, Windows
 **configUrlVar** String
 <br/>   Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 ___
-
+#### Refer to the [Db Config Client Sample Project](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient) for a fully configured example.
+#### SQL Setup scripts are also provided in the [Samples/SQL](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient/SQL) directory.
 ## AddApiSource (IConfigurationBuilder, String, Boolean)
 Adds the ApiClient configuration source to the builder 
 <br/>May be used when initializing the Host before any services have been initialized. 

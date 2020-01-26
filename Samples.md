@@ -11,7 +11,7 @@ ConfigCore client sample projects are provided to demonstrate different features
 * [2-ApiConfig_ApiKey](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/2-ApiConfig_ApiKey) <br/> Example Configuration API and client solution using ApiKey Authentication
 * [3-ApiConfig_Certificate](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/3-ApiConfig_Certificate) 
 <br/> Example Configuration API and client solution using Client Certificate authentication
-<br/> Certificates and Powershell scripts can be found in the [Samples/Cryptography/Certificates](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/Certificates) folder.
+<br/> Example Certificates and Powershell scripts are located in the [Samples/Cryptography/Certificates](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/Certificates) folder.
 * [4-ApiConfig_Windows](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/4-ApiConfig%20Windows) <br/> Example Configuration API and client solution using Windows authentication
 * [5-DbConfig](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/5-DbConfig) <br/> Example Configuration API and client solution using Windows authentication
 * [6-EncryptedConfig](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/6-EncryptedConfig) <br/> Example Configuration API and client solution using Windows authentication

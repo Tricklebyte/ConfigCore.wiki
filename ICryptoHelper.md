@@ -1,5 +1,4 @@
-Performs low-level encryption and decryption operations
-<br/>Manages encryption value prefix
+Performs low-level cryptography operations and manages the encrypted value prefix
 ## Methods
 ### Protect(String, String, String) 
 Encrypts a setting value using the setting key as the purpose string.

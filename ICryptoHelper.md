@@ -1,9 +1,11 @@
 Performs low-level encryption and decryption operations
 Manages encryption value prefix
-## Constructor
-Initializes a new instance with the specified data protection provider
+## Methods
+### Protect(String, String, String) 
+Encrypts a setting value using the setting key as the purpose string.
 ```c#
-public CryptoHelper(IDataProtectionProvider provider)
+
 ```
-### Parameters
-**provider** IDataProtectionProvider
+### Unprotect(String, String, String)
+### Add EncValPrefix(String, String)
+### Remove EncValPrefix(String, String)

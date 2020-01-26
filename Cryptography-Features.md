@@ -47,7 +47,7 @@ In this example, there is a connection string in appsettings.json of a Web Appli
 ### STEP 1 - Encrypt the value using console application [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole)
 
 #### Configure CryptoConsole
-<br> Configure appsettings.json in the CryptConsole project folder (or any other configuration source loaded by CryptoConsole).
+<br> Configure appsettings.json in the CryptConsole project folder 
 <br/>**appsettings.json - CryptoConsole**
 ```json
 {

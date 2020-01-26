@@ -7,4 +7,5 @@ ConfigCore client sample projects are provided to demonstrate different features
 * Api Clients configured for four different authentication types.
 * Db Client uses SQL Server without Entity Framework. ([SQL Setup Scripts](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/SQL) also provided)
 ## [Quickstart Solutions](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts)
-* [1-ApiConfig_Anonymous](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/1-ApiConfig_Anonymous) <br/> 
+* [1-ApiConfig_Anonymous](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/1-ApiConfig_Anonymous) <br/> Basic example of the configuration api and client using anonymous authentication. The client application builds its configuration using data obtained from the api and displays it on the main screen.
+* [2-ApiConfig_Anonymous](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/1-ApiConfig_ApiKey) <br/> Example Configuration API and client solution using ApiKey Authentication

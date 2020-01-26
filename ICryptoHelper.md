@@ -58,4 +58,4 @@ Removes the prefix value from the encryptedValue string
 <br/>The full cipher-text value of the setting to be decrypted including prefix
 ### Returns
 **String**
-<br/>The **encryptedValue** base string without the encrypted Value Prefix. 
+<br/>The **encryptedValue** base string without the encrypted value prefix. 

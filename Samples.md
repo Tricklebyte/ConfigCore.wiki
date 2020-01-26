@@ -9,7 +9,7 @@ ConfigCore client sample projects are provided to demonstrate different features
 ## [Quickstart Solutions](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts)
 * [1-ApiConfig_Anonymous](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/1-ApiConfig_Anonymous) <br/> Basic example of the configuration api and client using anonymous authentication. The client application builds its configuration using data obtained from the api and displays it on the main screen.
 * [2-ApiConfig_ApiKey](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/2-ApiConfig_ApiKey) <br/> Example Configuration API and client solution using ApiKey Authentication
-* [3-ApiConfig_Certificate](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/3-ApiConfig_Certificate) <br/> Example Configuration API and client solution using Client Certificate authentication
-* [4-ApiConfig_Windows](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/4-ApiConfig_Windows) <br/> Example Configuration API and client solution using Windows authentication
+* [3-ApiConfig_Certificate](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/3-ApiConfig%20Certificate) <br/> Example Configuration API and client solution using Client Certificate authentication
+* [4-ApiConfig_Windows](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/4-ApiConfig%20Windows) <br/> Example Configuration API and client solution using Windows authentication
 * [5-DbConfig](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/5-DbConfig) <br/> Example Configuration API and client solution using Windows authentication
 * [6-EncryptedConfig](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/6-EncryptedConfig) <br/> Example Configuration API and client solution using Windows authentication

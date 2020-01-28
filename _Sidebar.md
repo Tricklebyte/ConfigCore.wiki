@@ -7,7 +7,7 @@ ___
 #### [Database Configuration Source](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source)
 ___
 ### Cryptography
-#### [Cryptography Overview](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Features)
+#### [Cryptography Overview](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Overview)
 ###### [CryptoHelper Class](https://github.com/Tricklebyte/ConfigCore/wiki/CryptoHelper-Class)
 ###### [ICryptoHelper Interface](https://github.com/Tricklebyte/ConfigCore/wiki/ICryptoHelper-Interface)
 ___

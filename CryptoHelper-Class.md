@@ -4,7 +4,7 @@ public class CryptoHelper : ICryptoHelper
 ```
 Implements [ICryptoHelper](https://github.com/Tricklebyte/ConfigCore/wiki/ICryptoHelper-Interface)
 ## Constructors
-Initializes a new [ICryptoHelper](https://github.com/Tricklebyte/ConfigCore/wiki/ICryptoHelper-Interface)
+Initializes a new [CryptoHelper](https://github.com/Tricklebyte/ConfigCore/wiki/CryptoHelper-Class)
 ```C#
 public CryptoHelper(IDataProtectionProvider provider)
 ```

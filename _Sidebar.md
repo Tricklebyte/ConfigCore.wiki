@@ -1,7 +1,7 @@
 #### [Home](https://github.com/Tricklebyte/ConfigCore/wiki)
 #### [API Configuration Source](https://github.com/Tricklebyte/ConfigCore/wiki/API-Configuration-Source)
 #### [API Requirements](https://github.com/Tricklebyte/ConfigCore/wiki/API-Requirements)
-#### [Cryptography Features](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Features)
+#### [Cryptography Overview](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Features)
 ###### [CryptoHelper Class](https://github.com/Tricklebyte/ConfigCore/wiki/CryptoHelper-Class)
 ###### [ICryptoHelper Interface](https://github.com/Tricklebyte/ConfigCore/wiki/ICryptoHelper-Interface)
 #### [Database Configuration Source](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source)

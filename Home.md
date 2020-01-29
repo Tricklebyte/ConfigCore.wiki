@@ -14,7 +14,7 @@ When the configuration is built, the API Provider will use an HTTP Client to ret
 ## [ConfigCore.DbSource](https://github.com/Tricklebyte/ConfigCore/wiki/Database-Configuration-Source) - Database Configuration Source/Provider
 This custom configuration provider sources configuration data directly from a SQL Server database. Table and Column names follow convention-based defaults for ease of configuration, but may also be overridden for flexibility.
 
-## [Cryptography Features](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Features) - Encrypt / Decrypt App Settings
+## [Cryptography Features](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Overview) - Encrypt / Decrypt App Settings
 ConfigCore uses Microsoft Data Protection to encrypt sensitive configuration data prior to storage in the configuration source. The configuration settings are decrypted by the client after the configuration is built.
 <br/>[ICryptoHelper](https://github.com/Tricklebyte/ConfigCore/wiki/ICryptoHelper) - Provides low-level encryption and decryption functionality, and methods for managing the encrypted value prefix.
 <br/>[CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole) - Sample interactive console application that uses ICryptoHelper to encrypt strings that can later be decrypted by ConfigCore clients.

@@ -1,5 +1,7 @@
  ## IConfigurationBuilderExtensions.AddAPISource Method 
  ## Overloads
+<br/>***Note:*** 
+<br/> Method parameter **AppId** is used as the search parameter when calling the Configuration API GET Method. The API should return settings for this client only based on the value of the appId. When an overload does not provide the appId parameter, the client assembly name will be used. 
  ## AddApiSource (IConfigurationBuilder, String)
 Adds the ApiClient configuration source to the builder
 <br/> May be used when initializing the Host before any other configuration or services have been loaded. 

@@ -14,6 +14,7 @@ When a centralized configuration source using TDE is not possible, ConfigCore of
 * A sample interactive console application, [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole) is also provided to encrypt settings prior to saving in the configuration source. 
 ## Configuration Settings required for Encryption/Decryption 
 All encrypting and decrypting clients require Configuration Section **ConfigOptions:Cryptography**
+<br/> These settings are used to initialize cryptography services so they must stored in plain text
 ```json
 {
 "ConfigOptions": {
@@ -94,16 +95,17 @@ The decrypting web application and the encrypting console application must use t
 }
 ```
 ### STEP 3 - Web Application Startup.cs
+#### Add Data Protection Services to DI
+Add Microsoft Data Protection Services using the configuration loaded from DI. This is required to add Microsoft Data Protection services to DI, and to create a service for ICryptoHelper which performs the cryptography tasks. 
+
+
 #### Add IConfiguration.Decrypt Extension Method to Startup.ConfigureServices
 Use the **IConfiguration.Decrypt** Extension method to decrypt the configuration loaded by Dependency Injection.
 The extension method requires an implementation of ICryptoHelper, which we must first retrieve from DI:
 ```c#
 public void ConfigureServices(IServiceCollection services)
         {
-            // Add Data Protection Services using the configuration loaded from DI. 
-            // This is required to add Microsoft Data Protection services to DI, and to create a service for ICryptoHelper which performs the cryptography tasks.
-            // The configuration must have section ConfigOptions:Cryptography with plain text values for ClientScope, EncValPrefix, and KeyStore.
-            // These configuration values are required to initialize encyrption services, so they must be in plain text.
+            
             services.AddDataProtectionServices(Configuration);
            
           // Get the DPAPI Service provider which a dependency of CryptoHelper  

@@ -1,1 +1,1 @@
-Extension
+Adds Cryptography services to DI

@@ -10,6 +10,7 @@ ___
 #### [Cryptography Overview](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Overview)
 ###### [CryptoHelper Class](https://github.com/Tricklebyte/ConfigCore/wiki/CryptoHelper-Class)
 ###### [ICryptoHelper Interface](https://github.com/Tricklebyte/ConfigCore/wiki/ICryptoHelper-Interface)
+###### [AddDataProtectionServices](https://github.com/Tricklebyte/ConfigCore/wiki/IServiceCollectionExtensions.AddDataProtectionServices)
 ___
 ### Environments
 #### [Environment Features](https://github.com/Tricklebyte/ConfigCore/wiki/Environment-Features)

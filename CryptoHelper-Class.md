@@ -45,7 +45,7 @@ Decrypts a setting value using the setting key as the purpose string.
 <br/>The plaintext value of the encrypted setting
 ___
 ## AddEncValPrefix(String, String)
-Adds the prefix value to the string
+Adds the prefix to the ciphertext after encryption
 ```c#
  string AddEncValPrefix(string encValPrefix, string encryptedValue)
 ```
@@ -59,7 +59,7 @@ Adds the prefix value to the string
 <br/>The concatenation of the **encValPrefix** and **encryptedValue** parameters
 ___
 ## RemoveEncValPrefix(String, String)
-Removes the prefix value from the encryptedValue string
+Removes the prefix value from the setting string prior to decryption. Decryption will fail if the prefix is not removed first.
 ```c#
  string RemoveEncValPrefix(string encValPrefix, string encryptedValue)
 ```

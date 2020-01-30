@@ -2,7 +2,7 @@
 * Creates Singleton for DataProtectionProvider using configuration section **ConfigOptions:Cryptography**
 * Creates Singleton for ICryptoHelper using the DataProtectionProvider 
 ```c#
- public static void AddDataProtectionServices(this IServiceCollection services, IConfiguration config)
+ public static void AddDataProtectionServices(IServiceCollection services, IConfiguration config)
 ```
 ## Parameters
 **config** IConfiguration

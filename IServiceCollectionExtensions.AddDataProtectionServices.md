@@ -1,14 +1,23 @@
 ## Adds Cryptography services to DI
-* Creates Data Protection Provider service using configuration section **ConfigOptions:Cryptography**
-* Creates ICryptoHelper service
+* Creates Singleton for DataProtectionProvider using configuration section **ConfigOptions:Cryptography**
+* Creates Singleton for ICryptoHelper using the DataProtectionProvider 
 ```c#
  public static void AddDataProtectionServices(this IServiceCollection services, IConfiguration config)
 ```
 ## Parameters
 **config** IConfiguration
-<br/> Instance of IConfiguration - must contain configuration section [ConfigOptions:DbSource](https://github.com/Tricklebyte/ConfigCore/wiki/Cryptography-Overview#configuration-settings-required-for-encryptiondecryption)
-
-
+<br/> Instance of IConfiguration - must contain configuration section **ConfigOptions:DbSource**
+```json
+{
+"ConfigOptions": {
+    "Cryptography": {
+      "ClientScope": "SharedSecretForClientAccess",
+      "EncValPrefix": "<(*_*)>",
+      "KeyStore": "\\\\localhost\\Share\\temp-keys"
+    }
+  }
+}
+```
 <br/>**ClientScope** string
 <br/>  Client-based purpose string that is used to create the Data Protection Provider. The decrypting client must present the same ClientScope string as the encrypting client for the decryption operation to succeed. 
 <br/><br/>**EncValPrefix** String

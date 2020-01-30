@@ -10,7 +10,7 @@ public CryptoHelper(IDataProtectionProvider provider)
 ```
 ### Parameters
 **provider** Microsoft.AspnetCore.DataProtection.IDataProtectionProvider
-<br/><br/> The IDataProtectionProvider must be initialized using extension method IServiceCollection.AddDataProtection
+<br/><br/> The IDataProtectionProvider must be initialized using extension method [IServiceCollection.AddDataProtectionServices]()
 # Methods
 ## Protect(String, String, String) 
 Encrypts a setting value using the setting key as the purpose string.

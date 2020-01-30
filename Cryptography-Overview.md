@@ -96,10 +96,9 @@ The decrypting web application and the encrypting console application must use t
 ```
 ### STEP 3 - Web Application Startup.cs
 #### Add Data Protection Services to DI
-Add Microsoft Data Protection Services using the configuration loaded from DI. This is required to add Microsoft Data Protection services to DI, and to create a service for ICryptoHelper which performs the cryptography tasks. 
+Use the [AddDataProtectionServices]() extension method to create Singletons for Microsoft Data Protection Provider and ICryptoHelper. 
 
-
-#### Add IConfiguration.Decrypt Extension Method to Startup.ConfigureServices
+#### Decrypt the Configuration
 Use the **IConfiguration.Decrypt** Extension method to decrypt the configuration loaded by Dependency Injection.
 The extension method requires an implementation of ICryptoHelper, which we must first retrieve from DI:
 ```c#

@@ -6,7 +6,7 @@
 ```
 ## Parameters
 **config** IConfiguration
-<br/> Instance of IConfiguration - must contain configuration section **ConfigOptions:DbSource**
+<br/> Instance of IConfiguration - must contain configuration section **ConfigOptions:Cryptography**
 ```json
 {
 "ConfigOptions": {

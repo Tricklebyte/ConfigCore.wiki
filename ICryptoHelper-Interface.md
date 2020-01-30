@@ -33,7 +33,7 @@ Decrypts a setting value using the setting key as the purpose string.
 <br/>The plaintext value of the encrypted setting
 ___
 ## AddEncValPrefix(String, String)
-Adds the prefix to the ciphertext after encryption
+Adds the prefix to the ciphertext after encryption. The client uses the prefix to identity encrypted settings during the decryption process. If the encrypted string does not begin with the prefix, it will not be decrypted by the client.
 ```c#
  string AddEncValPrefix(string encValPrefix, string encryptedValue)
 ```

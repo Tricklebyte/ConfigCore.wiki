@@ -13,7 +13,7 @@ Anonymous, Windows
 
 ### Parameters
 **configUrlVar** String
-<br/>   Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
+<br/>   Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. (See [Api Requirements](https://github.com/Tricklebyte/ConfigCore/wiki/API-Requirements))
 ___
 
 ## AddApiSource (IConfigurationBuilder, String, Boolean)

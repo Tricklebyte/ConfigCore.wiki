@@ -96,10 +96,10 @@ The decrypting web application and the encrypting console application must use t
 ```
 ### STEP 3 - Web Application Startup.cs
 #### Add Data Protection Services to DI
-Use the [AddDataProtectionServices]() extension method to create Singletons for Microsoft Data Protection Provider and ICryptoHelper. 
+Use the [AddDataProtectionServices](https://github.com/Tricklebyte/ConfigCore/wiki/IServiceCollectionExtensions.AddDataProtectionServices) extension method to create Singletons for Microsoft Data Protection Provider and ICryptoHelper. 
 
 #### Decrypt the Configuration
-Use the **IConfiguration.Decrypt** Extension method to decrypt the configuration loaded by Dependency Injection.
+Use the [IConfiguration.Decrypt](https://github.com/Tricklebyte/ConfigCore/wiki/IConfigurationExtensions.Decrypt) Extension method to decrypt the configuration loaded by Dependency Injection.
 The extension method requires an implementation of ICryptoHelper, which we must first retrieve from DI:
 ```c#
 public void ConfigureServices(IServiceCollection services)

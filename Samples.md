@@ -7,7 +7,7 @@ ConfigCore client sample projects are provided to demonstrate different features
 * [Api Clients](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients) configured for four different authentication types.
 * [Db Client](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/ConfigDbClient) uses SQL Server without Entity Framework.
 * [Encrypted Config Client](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Clients/EncryptedConfigClient) decrypts encrypted settings after configuration build.
-## [Cryptography Samples](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Cryptography)
+## [Cryptography Samples](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography)
 * The [Certificates](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/Certificates) used in the examples, and the [Powershell Scripts](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/Certificates/Powershell) used to create them, are provided.
 * [CryptoConsole](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/CryptoConsole) - This interactive console application is ready to use for encrypting app settings that can later be decrypted by ConfigCore clients.
 

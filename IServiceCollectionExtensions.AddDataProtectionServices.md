@@ -7,6 +7,7 @@
 ## Parameters
 **config** IConfiguration
 <br/> Instance of IConfiguration - must contain configuration section **ConfigOptions:Cryptography**
+<br> These settings are required to initialize cryptography services so they must be in plain text. 
 ```json
 {
 "ConfigOptions": {

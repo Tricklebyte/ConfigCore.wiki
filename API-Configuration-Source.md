@@ -54,7 +54,7 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 ___
 ## AddApiSource (String, String, String, Bool)
 **Authentication Types:** ApiKey, Certificate\
-**Filter Type:** Default Route Parameter (client assembly name)
+**Filter Type:** Default Route Parameter (client assembly name)\
 <br/> Adds the ApiClient configuration source to the builder
 
 ```C#

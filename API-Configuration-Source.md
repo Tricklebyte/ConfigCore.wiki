@@ -161,7 +161,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 <br/><br/>**jbClientScopeVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**routeParams** String[]
-<br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the Dictionary.
+<br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array.
 <br/> *Configuration URL*/**routeParams[0]**/**routeParams[1]**/...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**

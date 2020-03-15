@@ -200,9 +200,10 @@ ___
 
 ## AddApiSource (IConfiguration, Boolean)
 **Authentication Types:** All types
-**Filter Type:** Route Parameters or Query String Parameters
+**Filter Type:** Route Parameters or Query String Parameters\
+
 <br/> Does not require host Environment Variables
-<br/> Accepts IConfiguration which may be built using other configuration providers. This '*pre-config*' is passed into the AddApiSource method when building the *final* config.
+<br/> Accepts IConfiguration which may be built using other configuration providers. This '*pre-config*' is passed into the AddApiSource method when building the *final* config.\
 
 ```C#
 public static IConfigurationBuilder AddApiSource(IConfiguration config, bool optional=false)
@@ -211,7 +212,6 @@ public static IConfigurationBuilder AddApiSource(IConfiguration config, bool opt
 **config** IConfiguration\
 IConfiguration built from other configuration providers.\
 Configuration Section **ConfigOptions:ApiSource** is required and allows configuration of all options.\
-**Filtering** - Query String parameters will be ignored when Route Parameters are present.
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 
@@ -239,7 +239,8 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
   }
 }
 ```
-#### *'Pre-Config'* Settings Descriptions
+#### *'Pre-Config'* Settings Descriptions\
+<br/> **NOTE** - When using this overload, QueryString Parameters will be ignored if Route Parameters are also specified.\
 ___
 **authType** String - Client authentication method.\
 Acceptable Values: Anon, Windows, Certificate, ApiKey, JwtBearer\

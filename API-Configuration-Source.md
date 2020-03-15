@@ -10,12 +10,11 @@ Adds the ApiClient configuration source to the builder
 ```C#
 public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string urlKeyVar, bool optional=false)
 ```
-**Authentication Types:** Anonymous, Windows
-**Filter Type:** Default Route Parameter (client assembly name)
+
 
 ### Parameters
-<br/>**configUrlVar** String
-<br/>   Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
+**configUrlVar** String\
+Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**optional** Boolean
 <br/>   Whether the configuration source is optional. Default value is **false**
 ___
@@ -27,13 +26,13 @@ Adds the ApiClient configuration source to the builder
 ```C#
 public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string configUrlVar, string[] routeParams, bool optional=false)
 ```
-**Authentication Types:** Anonymous, Windows 
+**Authentication Types:** Anonymous, Windows\
 **Filter Type:** Route Parameters
 
 ### Parameters
-**configUrlVar** String
-<br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-<br/><br/>**routeParams** String[]
+**configUrlVar** String\
+Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters.\
+**routeParams** String[]
 <br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array 
 <br/> *Configuration URL*/**routeParams[0]**/**routeParams[1]**/...
 <br/><br/>**optional** Boolean

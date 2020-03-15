@@ -1,16 +1,16 @@
  ## IConfigurationBuilderExtensions.AddAPISource Method 
  ## Overloads
-<br/>***Note:*** 
+
 <br/> Method parameters **routeParams** or **queryParams** may be used to apply search parameters when calling the Configuration API GET Method.  When an overload does not provide any search parameters, one route parameter will be added by default. The client assembly name will be used as the single route parameter. 
 
 ## AddApiSource (IConfigurationBuilder, String, Boolean)
-Adds the ApiClient configuration source to the builder 
-<br/>May be used when initializing the Host before any services have been initialized. 
 
+**Authentication Types:** Anonymous, Windows\
+**Filter Type:** Default Route Parameter (client assembly name)\
+<br/>Adds the ApiClient configuration source to the builder
 ```C#
 public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string urlKeyVar, bool optional=false)
 ```
-
 
 ### Parameters
 **configUrlVar** String\
@@ -20,15 +20,13 @@ Name of Environment Variable containing the URL of the configuration API, must i
 ___
 
 ## AddApiSource (IConfigurationBuilder, String, String[],Boolean)
-Adds the ApiClient configuration source to the builder 
-<br/> May be used when initializing the Host before any services have been initialized. 
+**Authentication Types:** Anonymous, Windows\
+**Filter Type:** Route Parameters
+<br/>Adds the ApiClient configuration source to the builder 
 
 ```C#
 public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string configUrlVar, string[] routeParams, bool optional=false)
 ```
-**Authentication Types:** Anonymous, Windows\
-**Filter Type:** Route Parameters
-
 ### Parameters
 **configUrlVar** String\
 Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters.\
@@ -40,14 +38,13 @@ Name of Environment Variable containing the URL of the configuration API, must i
 ___
 
 ## AddApiSource (IConfigurationBuilder, String, Dictionary<string,string>,Boolean)
-Adds the ApiClient configuration source to the builder 
-<br/> May be used when initializing the Host before any services have been initialized. 
+**Authentication Types:** Anonymous, Windows 
+**Filter Type:** Query Parameters
+<br/>Adds the ApiClient configuration source to the builder 
 
 ```C#
 public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder builder, string configUrlVar, Dictionary<string,string> queryParams, bool optional=false)
 ```
-**Authentication Types:** Anonymous, Windows 
-**Filter Type:** Query Parameters
 
 ### Parameters
 **configUrlVar** String
@@ -59,14 +56,13 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
 ## AddApiSource (String, String, String, String[], Bool)
-Adds the ApiClient configuration source to the builder
-<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+**Authentication Types:** ApiKey, Certificate\
+**Filter Type:** Default Route Parameter (client assembly name)
+<br/> Adds the ApiClient configuration source to the builder
 
 ```C#
 AddApiSource(string configUrlVar, string authType, string authSecretVar,  bool optional=false)
 ```
-**Authentication Types:** ApiKey, Certificate\
-**Filter Type:** Default Route Parameter (client assembly name)
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
@@ -79,14 +75,14 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar,  bool o
 <br/>Whether the configuration source is optional. Default value is **false**
 
 ## AddApiSource (String, String, String, String[], Bool)
-Adds the ApiClient configuration source to the builder
-<br/> May be used when initializing the Host before any other configuration or services have been loaded. 
+**Authentication Types:** ApiKey, Certificate\
+**Filter Type:** Route Parameters
+<br/> Adds the ApiClient configuration source to the builder
 
 ```C#
 AddApiSource(string configUrlVar, string authType, string authSecretVar, string[] routeParams, bool optional=false)
 ```
-**Authentication Types:** ApiKey, Certificate\
-**Filter Type:** Route Parameters
+
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 

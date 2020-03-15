@@ -130,13 +130,13 @@ AddApiSource(string configUrlVar, string authType, string jbAuthVar, string jbCi
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**authType** String
 <br/>Client authentication method (JwtBearer)
-<br/><br/>**jbAuthVar** String
+<br/><br/>**authorityVar** String
 <br/>Name of the Environment Variable containing the JwtBearer Authority URL.
-<br/><br/>**jbClientIdVar** String
+<br/><br/>**clientIdVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client id.
-<br/><br/>**jbClientSecretVar** String
+<br/><br/>**clientSecretVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client secret.
-<br/><br/>**jbClientScopeVar** String
+<br/><br/>**clientScopeVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
@@ -155,13 +155,13 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**authType** String
 <br/>Client authentication method (JwtBearer)
-<br/><br/>**jbAuthVar** String
+<br/><br/>**authorityVar** String
 <br/>Name of the Environment Variable containing the JwtBearer Authority URL.
-<br/><br/>**jbClientIdVar** String
+<br/><br/>**clientIdVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client id.
-<br/><br/>**jbClientSecretVar** String
+<br/><br/>**clientSecretVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client secret.
-<br/><br/>**jbClientScopeVar** String
+<br/><br/>**clientScopeVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**routeParams** String[]
 <br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array.
@@ -183,13 +183,13 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**authType** String
 <br/>Client authentication method (JwtBearer)
-<br/><br/>**jbAuthVar** String
+<br/><br/>**authorityVar** String
 <br/>Name of the Environment Variable containing the JwtBearer Authority URL.
-<br/><br/>**jbClientIdVar** String
+<br/><br/>**clientIdVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client id.
-<br/><br/>**jbClientSecretVar** String
+<br/><br/>**clientSecretVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client secret.
-<br/><br/>**jbClientScopeVar** String
+<br/><br/>**clientScopeVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**queryParams** Dictionary<string,string>
 <br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary\
@@ -220,21 +220,20 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
 ```json
 {
  "ConfigOptions": {
-    "ApiSource": {
+  "ApiSource": {
       "AuthType": "JwtBearer",
-      "AuthSecret": null,
+      
       "Authority": "https://demo.identityserver.io",
       "Clientid": "m2m.short",
       "ClientSecret": "secret",
       "ClientScope": "api",
       "ConfigUrlKey": null,
       "ConfigUrl": "https://localhost:5009/iapi/ConfigSettings/",
+      "RouteParams": [],
       "QueryParams": {
         "AppId": "testhost",
         "IdList": "1,3,5"
-      },
-      "RouteParams": []
-    }
+      }
   }
 }
 ```
@@ -257,7 +256,7 @@ Setting name that holds the base URL for the ConfigurationAPI\
 Defaults to **ConfigOptions:ApiSource:ConfigUrl**\
 May be used to override the default when the URL is stored elsewhere in the configuration.
 <br/>**ConfigUrl** String\
-The base URL of the configuration API without parameters.
+The URL of the configuration API action method. Must include the full base address and method route without parameters. 
 <br/>**routeParams** String[]
 <br/> Route Parameters will be added to the Configuration API URL in the order that they appear in the array. When no Route or Query String Parameters are specified, one default route parameter will be added with the value of the client assembly name.
 <br/>**QueryParams** Dictionary<string,string>\

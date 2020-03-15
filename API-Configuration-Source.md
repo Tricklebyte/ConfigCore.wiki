@@ -219,21 +219,21 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
 **Example Fiter Type:** Query String Parameters
 ```json
 {
- "ConfigOptions": {
-  "ApiSource": {
+  "ConfigOptions": {
+    "ApiSource": {
       "AuthType": "JwtBearer",
-      
       "Authority": "https://demo.identityserver.io",
       "Clientid": "m2m.short",
       "ClientSecret": "secret",
       "ClientScope": "api",
       "ConfigUrlKey": null,
       "ConfigUrl": "https://localhost:5009/iapi/ConfigSettings/",
-      "RouteParams": [],
+      "RouteParams": null,
       "QueryParams": {
         "AppId": "testhost",
         "IdList": "1,3,5"
       }
+    }
   }
 }
 ```

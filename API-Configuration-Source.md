@@ -111,7 +111,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
 <br/><br/>**queryParams** Dictionary<string,string>
 <br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
-<br/> *Configuration URL*/?**queryParams[0].Key**=**queryParams[0].Value**&**queryParams[1].Key**=**queryParams[1].Value**...
+<br/> *Configuration URL*/?**queryParams.ElementAt[0].Key**=**queryParams.ElementAt[0].Value**&**queryParams.ElementAt[1].Key**=**queryParams.ElementAt[1].Value**...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
@@ -189,7 +189,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 <br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**queryParams** Dictionary<string,string>
 <br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
-<br/> *Configuration URL*/?**queryParams[0].Key**=**queryParams[0].Value**&**queryParams[1].Key**=**queryParams[1].Value**...
+<br/> *Configuration URL*/?**queryParams.ElementAt[0].Key**=**queryParams.ElementAt[0].Value**&**queryParams.ElementAt[1].Key**=**queryParams.ElementAt[1].Value**...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 

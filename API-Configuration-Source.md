@@ -47,12 +47,12 @@ public static IConfigurationBuilder AddApiSource(string configUrlVar, Dictionary
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**queryParams** Dictionary<string,string>
-<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
-<br/> *Configuration URL*/?**queryParams.ElementAt[0].Key**=**queryParams.ElementAt[0].Value**&**queryParams.ElementAt[1].Key**=**queryParams.ElementAt[1].Value**...
+<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary\
+<br/>*BaseURL*/**?**{key0}**=**{value0}**&**{key1}**=**{value1} etc...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
-## AddApiSource (String, String, String, Bool)
+## AddApiSource (String, String, String, Boolean)
 **Authentication Types:** ApiKey, Certificate\
 **Filter Type:** Default Route Parameter (client assembly name)\
 <br/> Adds the ApiClient configuration source to the builder
@@ -72,7 +72,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar,  bool o
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
 
-## AddApiSource (String, String, String, String[], Bool)
+## AddApiSource (String, String, String, String[], Boolean)
 **Authentication Types:** ApiKey, Certificate\
 **Filter Type:** Route Parameters\
 <br/> Adds the ApiClient configuration source to the builder
@@ -95,7 +95,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
 
-## AddApiSource (String, String, String, Dictionary<string,string>, Bool)
+## AddApiSource (String, String, String, Dictionary<string,string>, Boolean)
 **Authentication Types:** ApiKey, Certificate\
 **Filter Type:** Query String Parameters\
 <br/> Adds the ApiClient configuration source to the builder
@@ -112,12 +112,12 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
 <br/><br/>**queryParams** Dictionary<string,string>
-<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
-<br/> *Configuration URL*/?**queryParams.ElementAt[0].Key**=**queryParams.ElementAt[0].Value**&**queryParams.ElementAt[1].Key**=**queryParams.ElementAt[1].Value**...
+<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary\
+<br/>*BaseURL*/**?**{key0}**=**{value0}**&**{key1}**=**{value1} etc...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
-## AddApiSource (String, String, String, String, Bool)
+## AddApiSource (String, String, String, String, Boolean)
 **Authentication Types:** JwtBearer\
 **Filter Type:** Default Route Parameter (client assembly name)\
 <br/> Adds the ApiClient configuration source to the builder
@@ -142,7 +142,7 @@ AddApiSource(string configUrlVar, string authType, string jbAuthVar, string jbCi
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
 
-## AddApiSource (String, String, String, String, String, String[], Bool)
+## AddApiSource (String, String, String, String, String, String[], Boolean)
 **Authentication Types:** JwtBearer\
 **Filter Type:** Route Parameters\
 <br/> Adds the ApiClient configuration source to the builder
@@ -170,7 +170,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
 
-## AddApiSource (String, String, String, String, String, Dictionary<string,string>, Bool)
+## AddApiSource (String, String, String, String, String, Dictionary<string,string>, Boolean)
 **Authentication Types:** JwtBearer\
 **Filter Type:** Query String Parameters\
 <br/> Adds the ApiClient configuration source to the builder
@@ -192,18 +192,17 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 <br/><br/>**jbClientScopeVar** String
 <br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**queryParams** Dictionary<string,string>
-<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
-<br/> *Configuration URL*/?**queryParams.ElementAt[0].Key**=**queryParams.ElementAt[0].Value**&**queryParams.ElementAt[1].Key**=**queryParams.ElementAt[1].Value**...
+<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary\
+<br/>*BaseURL*/**?**{key0}**=**{value0}**&**{key1}**=**{value1} etc...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
 
 ## AddApiSource (IConfiguration, Boolean)
-**Authentication Types:** All types
+**Authentication Types:** All types\
 **Filter Type:** Route Parameters or Query String Parameters\
-
-<br/> Does not require host Environment Variables
-<br/> Accepts IConfiguration which may be built using other configuration providers. This '*pre-config*' is passed into the AddApiSource method when building the *final* config.\
+Does not require host Environment Variables\
+Accepts IConfiguration which may be built using other configuration providers. This *initial* IConfiguration is passed into the AddApiSource method as a parameter when building the actual application configuration.\
 
 ```C#
 public static IConfigurationBuilder AddApiSource(IConfiguration config, bool optional=false)
@@ -211,7 +210,7 @@ public static IConfigurationBuilder AddApiSource(IConfiguration config, bool opt
 ### Parameters
 **config** IConfiguration\
 IConfiguration built from other configuration providers.\
-Configuration Section **ConfigOptions:ApiSource** is required and allows configuration of all options.\
+Configuration Section **ConfigOptions:ApiSource** is required and allows configuration of all options.
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 
@@ -239,14 +238,31 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
   }
 }
 ```
-#### *'Pre-Config'* Settings Descriptions\
-<br/> **authType** String - Client authentication method.\ 
-Acceptable Values: Anon, Windows, Certificate, ApiKey, JwtBearer\ 
-<br/><br/>**authSecret** String
-<br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
-<br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
+####  Settings Descriptions
+<br/> **AuthType** String - Client authentication method.\
+Acceptable Values: Anon, Windows, Certificate, ApiKey, JwtBearer\
+<br/>**AuthSecret** String (Used for AuthTypes Certificate and ApiKey only)\
+This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
+<br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.\
+<br/>**Authority** String (Used for AuthType JwtBearer only)\
+Url of IdentityServer\
+<br/>**ClientId** String (Used for AuthType JwtBearer only)\
+IdentityServer ClientId\
+<br/>**ClientSecret** String (Used for AuthType JwtBearer only)\
+IdentityServer Client Secret\
+<br/>**ClientScope** String (Used for AuthType JwtBearer only)\
+IdentityServer Client Scope\
+<br/>**ConfigUrlKey** String\
+Setting name that holds the base URL for the ConfigurationAPI\
+Defaults to **ConfigOptions:ApiSource:ConfigUrl**\
+May be used to override the default when the URL is stored elsewhere in the configuration.
+<br/>**ConfigUrl** String\
+The base URL of the configuration API without parameters.
 <br/>**routeParams** String[]
-<br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array 
+<br/> Route Parameters will be added to the Configuration API URL in the order that they appear in the array. When no Route or Query String Parameters are specified, one default route parameter will be added with the value of the client assembly name.
+<br/>**QueryParams** Dictionary<string,string>\
+Each KeyValuePair in the Dictionary will be added as a query string parameter to the Configuration API URL: <br/>*BaseURL*/**?**{key}**=**{value}**&**{key2}**=**{value2} etc...
+
 
 ### Refer to the [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples) page for example Clients, APIs, and fully configured Solutions.
 

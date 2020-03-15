@@ -1,10 +1,7 @@
  ## IConfigurationBuilderExtensions.AddAPISource Method 
  ## Overloads
-
-<br/> Method parameters **routeParams** or **queryParams** may be used to apply search parameters when calling the Configuration API GET Method.  When an overload does not provide any search parameters, one route parameter will be added by default. The client assembly name will be used as the single route parameter. 
-
+Method parameters **routeParams** or **queryParams** may be used to apply search parameters when calling the Configuration API GET Method.  When an overload does not provide any search parameters, one route parameter will be added by default. The client assembly name will be used as the single route parameter. 
 ## AddApiSource (IConfigurationBuilder, String, Boolean)
-
 **Authentication Types:** Anonymous, Windows\
 **Filter Type:** Default Route Parameter (client assembly name)\
 <br/>Adds the ApiClient configuration source to the builder
@@ -21,7 +18,7 @@ ___
 
 ## AddApiSource (IConfigurationBuilder, String, String[],Boolean)
 **Authentication Types:** Anonymous, Windows\
-**Filter Type:** Route Parameters
+**Filter Type:** Route Parameters\
 <br/>Adds the ApiClient configuration source to the builder 
 
 ```C#
@@ -30,7 +27,7 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 ### Parameters
 **configUrlVar** String\
 Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters.\
-**routeParams** String[]
+<br/>**routeParams** String[]
 <br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array 
 <br/> *Configuration URL*/**routeParams[0]**/**routeParams[1]**/...
 <br/><br/>**optional** Boolean
@@ -38,8 +35,8 @@ Name of Environment Variable containing the URL of the configuration API, must i
 ___
 
 ## AddApiSource (IConfigurationBuilder, String, Dictionary<string,string>,Boolean)
-**Authentication Types:** Anonymous, Windows 
-**Filter Type:** Query Parameters
+**Authentication Types:** Anonymous, Windows\
+**Filter Type:** Query Parameters\
 <br/>Adds the ApiClient configuration source to the builder 
 
 ```C#
@@ -55,7 +52,7 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 ___
-## AddApiSource (String, String, String, String[], Bool)
+## AddApiSource (String, String, String, Bool)
 **Authentication Types:** ApiKey, Certificate\
 **Filter Type:** Default Route Parameter (client assembly name)
 <br/> Adds the ApiClient configuration source to the builder
@@ -76,13 +73,12 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar,  bool o
 
 ## AddApiSource (String, String, String, String[], Bool)
 **Authentication Types:** ApiKey, Certificate\
-**Filter Type:** Route Parameters
+**Filter Type:** Route Parameters\
 <br/> Adds the ApiClient configuration source to the builder
 
 ```C#
 AddApiSource(string configUrlVar, string authType, string authSecretVar, string[] routeParams, bool optional=false)
 ```
-
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
@@ -92,11 +88,32 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
 <br/><br/>**routeParams** String[]
-<br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array 
+<br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the Dictionary.
 <br/> *Configuration URL*/**routeParams[0]**/**routeParams[1]**/...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 
+## AddApiSource (String, String, String, Dictionary<string,string>, Bool)
+**Authentication Types:** ApiKey, Certificate\
+**Filter Type:** Query String Parameters\
+<br/> Adds the ApiClient configuration source to the builder
+
+```C#
+AddApiSource(string configUrlVar, string authType, string authSecretVar, Dictionary<string,string> queryParams, bool optional=false)
+```
+### Parameters
+**configUrlVar** String
+<br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
+<br/><br/>**authType** String
+<br/>Client authentication method (ApiKey, Certificate)
+<br/><br/>**authSecret** String
+<br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
+<br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
+<br/><br/>**queryParams** Dictionary<string,string>[]
+<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
+<br/> *Configuration URL*/?**queryParams[0].Key**=**queryParams[0].Value**&**queryParams[1].Key**=**queryParams[1].Value**...
+<br/><br/>**optional** Boolean
+<br/>Whether the configuration source is optional. Default value is **false**
 
 ### Refer to the [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples) page for example Clients, APIs, and fully configured Solutions.
 

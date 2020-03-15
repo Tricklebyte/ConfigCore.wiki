@@ -210,7 +210,8 @@ public static IConfigurationBuilder AddApiSource(IConfiguration config, bool opt
 ### Parameters
 **config** IConfiguration\
 IConfiguration built from other configuration providers.\
-Configuration Section **ConfigOptions:ApiSource** is required and allows configuration of all options:
+Configuration Section **ConfigOptions:ApiSource** is required and allows configuration of all options.\
+**Filtering** - Query String parameters will be ignored when Route Parameters are present.
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 
@@ -240,7 +241,10 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
 ```
 #### *'Pre-Config'* Settings Descriptions
 ___
-
+**authType** String - Client authentication method.\
+Acceptable Values: Anon, Windows, Certificate, ApiKey, JwtBearer\
+<br/>**routeParams** String[]
+<br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array 
 
 ### Refer to the [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples) page for example Clients, APIs, and fully configured Solutions.
 

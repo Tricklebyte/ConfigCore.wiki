@@ -36,7 +36,7 @@ ___
 
 ## AddApiSource (IConfigurationBuilder, String, Dictionary<string,string>,Boolean)
 **Authentication Types:** Anonymous, Windows\
-**Filter Type:** Query Parameters\
+**Filter Type:** Query String Parameters\
 <br/>Adds the ApiClient configuration source to the builder 
 
 ```C#
@@ -46,7 +46,7 @@ public static IConfigurationBuilder AddApiSource(this IConfigurationBuilder buil
 ### Parameters
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
-<br/><br/>**queryParams** Dictionary<string,string>[]
+<br/><br/>**queryParams** Dictionary<string,string>
 <br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the array 
 <br/> *Configuration URL*/?**queryParams[0].Key**=**queryParams[0].Value**&**queryParams[1].Key**=**queryParams[1].Value**...
 <br/><br/>**optional** Boolean
@@ -109,7 +109,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 <br/><br/>**authSecret** String
 <br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
-<br/><br/>**queryParams** Dictionary<string,string>[]
+<br/><br/>**queryParams** Dictionary<string,string>
 <br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
 <br/> *Configuration URL*/?**queryParams[0].Key**=**queryParams[0].Value**&**queryParams[1].Key**=**queryParams[1].Value**...
 <br/><br/>**optional** Boolean

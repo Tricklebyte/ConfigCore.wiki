@@ -47,8 +47,8 @@ public static IConfigurationBuilder AddApiSource(string configUrlVar, Dictionary
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**queryParams** Dictionary<string,string>
-<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the array 
-<br/> *Configuration URL*/?**queryParams[0].Key**=**queryParams[0].Value**&**queryParams[1].Key**=**queryParams[1].Value**...
+<br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
+<br/> *Configuration URL*/?**queryParams.ElementAt[0].Key**=**queryParams.ElementAt[0].Value**&**queryParams.ElementAt[1].Key**=**queryParams.ElementAt[1].Value**...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 ___

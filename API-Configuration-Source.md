@@ -261,7 +261,7 @@ The URL of the configuration API action method. Must include the full base addre
 <br/> Route Parameters will be added to the Configuration API URL in the order that they appear in the array. When no Route or Query String Parameters are specified, one default route parameter will be added with the value of the client assembly name.
 <br/>**QueryParams** Dictionary<string,string>\
 <br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary\
-<br/>*BaseURL*/**?**{key0}**=**{value0}**&**{key1}**=**{value1} etc...
-**NOTE: QueryParams will be ignored when RouteParams are present.**
+<br/>*BaseURL*/**?**{key0}**=**{value0}**&**{key1}**=**{value1} etc...\
+<br/>**NOTE: QueryParams will be ignored when RouteParams are present.**
 ### Refer to the [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples) page for example Clients, APIs, and fully configured Solutions.
 

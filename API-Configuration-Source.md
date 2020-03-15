@@ -70,6 +70,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar,  bool o
 <br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
+___
 
 ## AddApiSource (String, String, String, String[], Bool)
 **Authentication Types:** ApiKey, Certificate\
@@ -92,6 +93,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 <br/> *Configuration URL*/**routeParams[0]**/**routeParams[1]**/...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
+___
 
 ## AddApiSource (String, String, String, Dictionary<string,string>, Bool)
 **Authentication Types:** ApiKey, Certificate\
@@ -138,6 +140,7 @@ AddApiSource(string configUrlVar, string authType, string jbAuthVar, string jbCi
 <br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
+___
 
 ## AddApiSource (String, String, String, String, String, String[], Bool)
 **Authentication Types:** JwtBearer\
@@ -165,6 +168,7 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 <br/> *Configuration URL*/**routeParams[0]**/**routeParams[1]**/...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
+___
 
 ## AddApiSource (String, String, String, String, String, Dictionary<string,string>, Bool)
 **Authentication Types:** JwtBearer\
@@ -192,6 +196,26 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 <br/> *Configuration URL*/?**queryParams.ElementAt[0].Key**=**queryParams.ElementAt[0].Value**&**queryParams.ElementAt[1].Key**=**queryParams.ElementAt[1].Value**...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
+___
+
+## AddApiSource (IConfiguration, Boolean)
+**Authentication Types:** All types
+**Filter Type:** All types 
+<br/> Does not require host Environment Variables
+<br/> Accepts IConfiguration which may be built using other configuration providers. This '*pre-config*' is passed into the AddApiSource method when building the *final* config.
+
+```C#
+public static IConfigurationBuilder AddApiSource(IConfiguration config, bool optional=false)
+```
+### Parameters
+**config** IConfiguration\
+IConfiguration built from other configuration providers.\
+Configuration Section **ConfigOptions:ApiSource** is required and allows configuration of all options:
+<br/><br/>**optional** Boolean
+<br/>Whether the configuration source is optional. Default value is **false**
+
+___
+
 
 ### Refer to the [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples) page for example Clients, APIs, and fully configured Solutions.
 

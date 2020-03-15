@@ -256,9 +256,9 @@ Setting name that holds the base URL for the ConfigurationAPI\
 Defaults to **ConfigOptions:ApiSource:ConfigUrl**\
 May be used to override the default when the URL is stored elsewhere in the configuration.\
 <br/>**ConfigUrl** String\
-The URL of the configuration API action method. Must include the full base address and method route without parameters. 
+The URL of the configuration API action method. Must include the full base address and method route without parameters.\ 
 <br/>**routeParams** String[]\
-<br/> Route Parameters will be added to the Configuration API URL in the order that they appear in the array. When no Route or Query String Parameters are specified, one default route parameter will be added with the value of the client assembly name.\
+Route Parameters will be added to the Configuration API URL in the order that they appear in the array. When no Route or Query String Parameters are specified, one default route parameter will be added with the value of the client assembly name.\
 <br/>**QueryParams** Dictionary<string,string>\
 Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary\
 *BaseURL*/**?**{key0}**=**{value0}**&**{key1}**=**{value1} etc...\

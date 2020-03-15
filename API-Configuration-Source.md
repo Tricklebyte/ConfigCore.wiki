@@ -240,10 +240,11 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
 }
 ```
 #### *'Pre-Config'* Settings Descriptions\
-<br/> **NOTE** - When using this overload, QueryString Parameters will be ignored if Route Parameters are also specified.\
-___
-**authType** String - Client authentication method.\
-Acceptable Values: Anon, Windows, Certificate, ApiKey, JwtBearer\
+<br/> **authType** String - Client authentication method.\ 
+Acceptable Values: Anon, Windows, Certificate, ApiKey, JwtBearer\ 
+<br/><br/>**authSecret** String
+<br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
+<br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
 <br/>**routeParams** String[]
 <br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the array 
 

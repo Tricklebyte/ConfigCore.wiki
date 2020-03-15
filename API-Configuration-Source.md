@@ -220,7 +220,7 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
  "ConfigOptions": {
     "ApiSource": {
       "AuthType": "JwtBearer",
-      "AuthSecret: null,
+      "AuthSecret": null,
       "Authority": "https://demo.identityserver.io",
       "Clientid": "m2m.short",
       "ClientSecret": "secret",

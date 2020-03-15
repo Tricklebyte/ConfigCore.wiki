@@ -200,7 +200,7 @@ ___
 
 ## AddApiSource (IConfiguration, Boolean)
 **Authentication Types:** All types
-**Filter Type:** All types 
+**Filter Type:** Route Parameters or Query String Parameters
 <br/> Does not require host Environment Variables
 <br/> Accepts IConfiguration which may be built using other configuration providers. This '*pre-config*' is passed into the AddApiSource method when building the *final* config.
 
@@ -214,6 +214,29 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 
+### Configuration Section ConfigOptions:ApiSource
+```json
+{
+ "ConfigOptions": {
+    "ApiSource": {
+      "AuthType": "JwtBearer",
+      "AuthSecret: null,
+      "Authority": "https://demo.identityserver.io",
+      "Clientid": "m2m.short",
+      "ClientSecret": "secret",
+      "Scope": "api",
+      "ConfigUrlKey": null,
+      "ConfigUrl": "https://localhost:5009/iapi/ConfigSettings/",
+      "QueryParams": {
+        "AppId": "testhost",
+        "IdList": "1,3,5"
+      },
+      "RouteParams": []
+    }
+  }
+}
+
+```
 ___
 
 

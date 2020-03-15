@@ -139,7 +139,7 @@ AddApiSource(string configUrlVar, string authType, string jbAuthVar, string jbCi
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 
-## AddApiSource (String, String, String, String,String[], Bool)
+## AddApiSource (String, String, String, String, String, String[], Bool)
 **Authentication Types:** JwtBearer\
 **Filter Type:** Route Parameters\
 <br/> Adds the ApiClient configuration source to the builder
@@ -151,17 +151,22 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, string[
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**authType** String
-<br/>Client authentication method (ApiKey, Certificate)
-<br/><br/>**authSecret** String
-<br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
-<br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
+<br/>Client authentication method (JwtBearer)
+<br/><br/>**jbAuthVar** String
+<br/>Name of the Environment Variable containing the JwtBearer Authority URL.
+<br/><br/>**jbClientIdVar** String
+<br/>Name of the Environment Variable containing the JwtBearer client id.
+<br/><br/>**jbClientSecretVar** String
+<br/>Name of the Environment Variable containing the JwtBearer client secret.
+<br/><br/>**jbClientScopeVar** String
+<br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**routeParams** String[]
 <br/>Route parameter strings will be added to the Configuration URL when calling the API. Route Parameters will be added in the order that they appear in the Dictionary.
 <br/> *Configuration URL*/**routeParams[0]**/**routeParams[1]**/...
 <br/><br/>**optional** Boolean
 <br/>Whether the configuration source is optional. Default value is **false**
 
-## AddApiSource (String, String, String, String,Dictionary<string,string>, Bool)
+## AddApiSource (String, String, String, String, String, Dictionary<string,string>, Bool)
 **Authentication Types:** JwtBearer\
 **Filter Type:** Query String Parameters\
 <br/> Adds the ApiClient configuration source to the builder
@@ -173,10 +178,15 @@ AddApiSource(string configUrlVar, string authType, string authSecretVar, Diction
 **configUrlVar** String
 <br/>Name of Environment Variable containing the URL of the configuration API, must include the full base address and method route without parameters. 
 <br/><br/>**authType** String
-<br/>Client authentication method (ApiKey, Certificate)
-<br/><br/>**authSecret** String
-<br/>This will be the thumbprint when using Certificate Authentication, or the API Key when using APIKey Authentication.
-<br/>When using Certificate Authentication, the thumbprint must match a locally installed Certificate in the Personal store.
+<br/>Client authentication method (JwtBearer)
+<br/><br/>**jbAuthVar** String
+<br/>Name of the Environment Variable containing the JwtBearer Authority URL.
+<br/><br/>**jbClientIdVar** String
+<br/>Name of the Environment Variable containing the JwtBearer client id.
+<br/><br/>**jbClientSecretVar** String
+<br/>Name of the Environment Variable containing the JwtBearer client secret.
+<br/><br/>**jbClientScopeVar** String
+<br/>Name of the Environment Variable containing the JwtBearer client scope.
 <br/><br/>**queryParams** Dictionary<string,string>
 <br/>Query parameter strings will be added to the Configuration URL when calling the API. Query Parameters will be added in the order that they appear in the Dictionary
 <br/> *Configuration URL*/?**queryParams[0].Key**=**queryParams[0].Value**&**queryParams[1].Key**=**queryParams[1].Value**...

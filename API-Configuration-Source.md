@@ -215,6 +215,8 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
 <br/>Whether the configuration source is optional. Default value is **false**
 
 ### Configuration Section ConfigOptions:ApiSource
+**Example Authentication Type:** JwtBearer\
+**Example Fiter Type:** Query String Parameters
 ```json
 {
  "ConfigOptions": {
@@ -224,7 +226,7 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
       "Authority": "https://demo.identityserver.io",
       "Clientid": "m2m.short",
       "ClientSecret": "secret",
-      "Scope": "api",
+      "ClientScope": "api",
       "ConfigUrlKey": null,
       "ConfigUrl": "https://localhost:5009/iapi/ConfigSettings/",
       "QueryParams": {
@@ -235,8 +237,8 @@ Configuration Section **ConfigOptions:ApiSource** is required and allows configu
     }
   }
 }
-
 ```
+#### *'Pre-Config'* Settings Descriptions
 ___
 
 

@@ -15,7 +15,7 @@ ConfigCore client sample projects are provided to demonstrate different features
 * [ApiConfig_Certificate](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/ApiConfig_Certificate) 
 <br/> Example Configuration API and client solution using Client Certificate authentication
 <br/> Example Certificates and Powershell scripts are located in the [Samples/Cryptography/Certificates](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/Crytography/Certificates) folder.
-* [ApiConfig_JwtBearer](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/ApiConfig_JwtBearer) <br/> Example Configuration API and client solution using ApiKey Authentication
+* [ApiConfig_JwtBearer](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/ApiConfig_JwtBearer) <br/> Example Configuration API and client solution using JwtBearer Authentication
 * [ApiConfig_Windows](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/ApiConfig_Windows) <br/> Example Configuration API and client solution using Windows authentication
 * [DbConfig](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts/DbConfig) <br/> Example SQL Database Configuration Client using localdb
 <br/>The SQL Setup Scripts used to create and populate the example the database are provided in directory: [Samples\SQL](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/SQL)

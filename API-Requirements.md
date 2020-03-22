@@ -11,6 +11,5 @@ The API Get method must return a type List <[ConfigSetting](https://github.com/T
 
 In the example URI above, the API should return settings for this client only, based on the value of the appId Parameter.
 
-## Api Response
-
+## Samples
 See the [API Samples](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/APIs) and [Quickstart Solutions](https://github.com/Tricklebyte/ConfigCore/tree/master/samples/QuickStarts) for fully configured api samples using multiple authentication types.

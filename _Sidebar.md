@@ -20,4 +20,4 @@ ___
 #### [Samples](https://github.com/Tricklebyte/ConfigCore/wiki/Samples)
 ___
 ### Release Notes
-#### [Versions](https://github.com/Tricklebyte/ConfigCore/wiki/Samples)
+#### [Versions](https://github.com/Tricklebyte/ConfigCore/wiki/Release-Notes)
